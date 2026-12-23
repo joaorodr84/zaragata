@@ -4,9 +4,9 @@
 const fs = require('fs'), path = require('path'), {C, figure, INK, SETS} = require('./characters.js');
 const out = path.join(__dirname, 'svg'), esc = s => s.replace(/&/g, '&amp;');
 fs.mkdirSync(out, {recursive: true});
-const VB = [-100, -186, 200, 204];
+const VB = [-110, -194, 220, 212];
 const shadow = '<ellipse cx="0" cy="3" rx="42" ry="8" fill="#2b1720" opacity=".25"/>';
-for (const c of C) fs.writeFileSync(path.join(out, c.id + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.join(' ')}" width="800" height="816" role="img" aria-label="${esc(c.name)}">${shadow}${figure(c)}</svg>\n`);
+for (const c of C) fs.writeFileSync(path.join(out, c.id + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.join(' ')}" width="880" height="848" role="img" aria-label="${esc(c.name)}">${shadow}${figure(c)}</svg>\n`);
 const COLS = 6, W = 210, H = 250;
 let y = 0, s = '';
 SETS.forEach((t, i) => {
