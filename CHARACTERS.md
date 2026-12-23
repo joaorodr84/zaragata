@@ -1,7 +1,8 @@
 # Character ideas
 
 Ideas for the Portuguese cast (ZAR-7): twelve traditional fighters, five foreigners
-living in Portugal and five Portuguese from abroad, 22 in all. Nothing here is decided until the owner
+living in Portugal, five Portuguese from abroad and eight legends from history, 30 in
+all. Nothing here is decided until the owner
 picks the first fighters (ZAR-8).
 
 ## Rules for the cast
@@ -202,6 +203,95 @@ else, wherever he lives.
 - Earthquakes hit Venezuela in 2026, with Portuguese people among the victims. No
   falling buildings or shaking ground anywhere near Paco.
 
+## The eight legends
+
+Inspired by people from Portuguese history and culture, under similar names. They
+are parodies, not portraits: a new name, a new face and one famous thing about them
+turned into a move.
+
+**Why they are here:** in August, the statues get tired of tourists taking photos
+and climb down from their pedestals to join in. That also gives them a look of their
+own, with a touch of bronze or stone, and a role: they are the bosses, unlocked by
+beating them.
+
+| Name | Say it | Inspired by | Weapon | Fights like |
+| --- | --- | --- | --- | --- |
+| **Virato** (m) | vee-RAH-too | Viriato, Lusitanian leader against Rome | Spear and small round shield | Ambushes, strongest when losing |
+| **Nando Pessoas** (m) | NAN-doo peh-SOH-ash | Fernando Pessoa, poet of many names | Umbrella and briefcase | You never know which one is real |
+| **Camos** (m) | KAH-moosh | Luís de Camões, epic poet | Sword and a very thick book | Elegant, blind on one side |
+| **Fonso** (m) | FON-soo | Afonso Henriques, first king | A sword too big for anyone | Slowest and strongest |
+| **Bastian** (m) | bash-tee-AHN | King Sebastião, who never came back | Rusty armour and lance | Comes back when you think it is over |
+| **Inez** (f) | ee-NESH | Inês de Castro, queen after her death | Veil and crown | A ghost: floats, passes through |
+| **Maria Fontes** (f) | ma-REE-a FON-tesh | Maria da Fonte, face of the 1846 revolt | Sickle handle and clogs | Never alone, never backs down |
+| **Ze Povo** (m) | zeh POH-voo | Zé Povinho, the cartoon common man | Nothing, just his hands | Looks lazy, counters everything |
+
+### Outfits, specials and jokes
+
+**Virato, the warrior.** Wool cloak, leather, bronze armbands, long hair. Was a
+shepherd first, and still counts his sheep before a fight. Trusts nobody who offers
+to go and negotiate for him.
+1. *Emboscada* (Ambush): drops out of sight and strikes from behind.
+2. *Lusitânia*: a war cry. The less life he has, the harder he hits afterwards.
+
+**Nando Pessoas, the poet.** Black hat, round glasses, bow tie, small moustache,
+raincoat. *Pessoa* means "person" and he has several, so his surname is plural. He
+argues with himself between rounds, and loses.
+1. *Outros Eus* (Other Selves): three more of him appear, a shepherd, a doctor and an
+   engineer. Only one can be hurt.
+2. *Desassossego* (Disquiet): a cloud of loose pages that turns the opponent's left
+   and right around.
+
+**Camos, the epic poet.** Ruff, laurel wreath, one eye closed. Everything he says
+takes ten verses. The side of his closed eye is his weak side.
+1. *A Nado* (Swimming): dives forward with one arm up, keeping the book dry.
+2. *Tormenta* (Storm): a giant made of cloud rises behind him and slams the floor.
+
+**Fonso, the king.** Chain mail, helmet, huge beard, blue and white shield. Founded a
+country and is still arguing with his mother about it.
+1. *Conquista* (Conquest): walks forward swinging, and nothing stops him.
+2. *Desculpa, Mãe* (Sorry, Mum): one overhead blow that breaks any block.
+
+**Bastian, the lost king.** Shiny armour with sand falling out of it. Very young,
+very sure of himself, terrible sense of direction. Everybody has been waiting for
+him and he does not see why.
+1. *Carga* (Charge): runs at full speed the way he is facing, even if it is the wrong
+   way.
+2. *Manhã de Nevoeiro* (Foggy Morning): once per match, when he is knocked out, fog
+   comes in and he returns with a little life.
+
+**Inez, the queen.** Pale dress, long veil, a crown slightly crooked. Polite, and
+insists that people kiss her hand.
+1. *Lágrimas* (Tears): a stream along the floor that slows whoever stands in it.
+2. *Tarde Demais* (Too Late): after a short wait, returns the last hit she took. From
+   the saying "it is too late, Inês is dead".
+
+**Maria Fontes, the rebel.** Headscarf, red skirt, clogs, sleeves rolled up. Does not
+like taxes, forms or being told to wait.
+1. *Tamanco* (Clog): thrown, and it comes back because she has two.
+2. *Revolta* (Uprising): a line of village women with pots and pans crosses the arena.
+
+**Ze Povo, the common man.** Round hat, white shirt, waistcoat, patched trousers,
+stubble. Complains about everything and does nothing, until he does.
+1. *Manguito*: the famous rude gesture with the arm. The opponent gets so angry that
+   they cannot block for a while.
+2. *Paciência* (Patience): stands still and takes it. When it runs out, he gives it
+   all back at once.
+
+### Rules for the legends
+
+- Only people who died long ago, or characters from old cartoons and legends. Nobody
+  living, and nobody recent such as singers, footballers or politicians.
+- The name is similar, never the same. The game never says "this is Pessoa".
+- No quotes from their books, only single words and well-known sayings.
+- They all lose with dignity, and the joke is one that a Portuguese schoolchild would
+  get.
+- With 30 fighters, first letters repeat. The rule becomes: no two fighters with the
+  same letter in the first cast.
+
+On the bench: **Bocas**, after Bocage, who fights with insults (*mandar bocas* means
+to throw jibes); **Minto**, after Fernão Mendes Pinto, whose moves may or may not
+have happened (*minto* means "I lie").
+
 ## Who to build first
 
 1. **Dora and Vasco** replace Brasa and Maré. Fire and water stay, so most of the
@@ -211,7 +301,9 @@ else, wherever he lives.
    them.
 3. **Fernanda and Kiran** complete a first cast of six, so that those who left and
    those who arrived are there from the start.
-4. **Rita, Bento, Xavier and Iara** after that.
+4. **Virato** as the first boss, then **Nando Pessoas**, the most original of the
+   legends.
+5. **Rita, Bento, Xavier and Iara** after that.
 
 Tino, Vasco and Luz have the strongest outlines, so any of them could be the face of
 the game.
@@ -232,6 +324,10 @@ the game.
 | Fado house at night | Alma | Candles, a guitarist |
 | Village party in August | The five from abroad | Cars with foreign plates, fireworks |
 | Lisbon street with a construction site | Oleh, Kiran, Quinn | Cranes, trams, scooters |
+| Lisbon square with empty pedestals, at night | Nando Pessoas, Camos | Pigeons looking for their statues |
+| Hill fort in the mist | Virato, Bastian | Fog, sheep |
+| Guimarães castle | Fonso | Flags |
+| Garden with a spring, Coimbra | Inez | Red leaves on the water |
 | Popular saints' street party | Gaspar | Paper garlands, grilled sardines |
 
 Things to throw could change with the arena: sardine crates, bread baskets, cork
@@ -243,8 +339,8 @@ Woman of Nazaré in seven skirts; Viana woman in gold filigree; Coimbra student 
 black cape; Serra da Estrela shepherd with his dog; Aveiro salt worker with a rake;
 Barcelos potter with a clay rooster; miller; tile painter.
 
-Left out on purpose: the *forcado*, because bullfighting divides people, and anyone
-who is a real person, living or dead.
+Left out on purpose: the *forcado*, because bullfighting divides people, and real
+people under their own names.
 
 ## Checked and not checked
 
@@ -268,7 +364,8 @@ Checked against these pages on 23 December 2026:
 - New Bedford fishermen: [RTP Açores](https://acores.rtp.pt/?p=30801)
 
 Not checked, so look at photographs before drawing: the pauliteiro's outfit in
-detail, the clothes of the pavement layer, the cork harvester and the baker, the outfits of the ten who came and went, and the
+detail, the clothes of the pavement layer, the cork harvester and the baker, the outfits of the ten who came and went, the
+stories and outfits of the legends (written from general knowledge), and the
 saying about the sharpener and the rain. Luz is an invention: the cape was everyday
 wear for Azorean women, not a lighthouse keeper's uniform.
 

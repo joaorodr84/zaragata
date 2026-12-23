@@ -22,6 +22,7 @@ can be played, to find out whether it is fun before spending time on art.*
   the ember from 10 to 9 damage. That left it at 36 to 24.
 - The owner chose the direction: a Portuguese game, with traditional outfits, jobs
   and places. Twelve character ideas were written down before drawing any,
-  then ten more: foreigners living in Portugal and Portuguese from abroad.
+  then ten more: foreigners living in Portugal and Portuguese from abroad,
+  and eight legends with names close to those of historical figures.
 - Not yet checked: how it feels to play, the sound, and the touch controls on a
   real device.
