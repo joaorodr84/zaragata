@@ -26,5 +26,10 @@ can be played, to find out whether it is fun before spending time on art.*
   and eight legends with names close to those of historical figures.
 - All thirty were drawn as paths on the game's own joints instead of as separate
   pictures, so a drawing can move into the game without being redrawn.
+- Dora and Vasco replaced Brasa and Maré. A script copies their drawings into the page,
+  so the game is still one file. Their tools became real weapons: hits reach about 30
+  further, and the computer was taught to keep that distance.
+- Dora won 182 of the first 300 rounds, so her power went from 1 to 0.95: 301 to 298
+  in 600.
 - Not yet checked: how it feels to play, the sound, and the touch controls on a
   real device.

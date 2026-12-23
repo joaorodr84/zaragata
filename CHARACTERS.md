@@ -3,8 +3,8 @@
 Ideas for the Portuguese cast (ZAR-7): twelve traditional fighters, five foreigners
 living in Portugal, five Portuguese from abroad and eight legends from history, 30 in
 all. The drawings come from [designs/](designs) (ZAR-11).
-Nothing here is decided until the owner
-picks the first fighters (ZAR-8).
+Dora and Vasco are in the game (ZAR-8). The others wait until the owner
+picks the next ones (ZAR-12).
 
 ![All thirty characters](designs/cast.svg)
 

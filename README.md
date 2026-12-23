@@ -1,6 +1,6 @@
 # Zaragata
 
-Two fighters, one terrace, plenty of crates. A browser brawler in the style of
+A baker, a seaweed gatherer and plenty of crates. A Portuguese fighting game: a browser brawler in the style of
 Little Fighter, for one player against the computer or two on one keyboard.
 
 **Play:** open `index.html` in a browser. No install, no build step.
@@ -31,8 +31,8 @@ computer; push the stick to its edge to run.
 
 | Fighter | First special (25 energy) | Second special (35 energy) |
 | --- | --- | --- |
-| **Brasa** | A fast ember shot | A rising flame uppercut |
-| **Maré** | A slow, wide wave | A geyser a few steps ahead |
+| **Dora**, baker | *Pão Quente* (Hot Bread): a burning loaf | *Fornada* (Fresh Batch): a rising swing full of fire |
+| **Vasco**, seaweed gatherer | *Mareada* (Swell): a slow, wide wave | *Galhapão* (The Big Net): scoops up the opponent and throws them behind him |
 
 Energy refills over time and with each hit you land. Blocking only works towards
 the side you face, and a long beating breaks it.

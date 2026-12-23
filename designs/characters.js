@@ -56,18 +56,18 @@ const O = {skin: '#f0c19b', leg: '#4b3a45', shoe: '#5a3a2a', pose: GUARD, tw: 1,
 /* ---------- The cast ----------
    dx: shift so that figure and props sit in the middle
    back: behind the body · hipB / hip: from the hip, behind and in front of the legs
-   chest: on the torso · head · hb: behind the head · hf / hbk: held in front / back hand */
+   chest: on the torso · game: 1 = in index.html, and head takes the face · head · hb: behind the head · hf / hbk: held in front / back hand */
 const C = [
 /* From here */
 {id: 'dora', set: 0, name: 'Dora', pt: 'Padeira', en: 'Baker', moves: ['Pão Quente', 'Fornada'], bg: '#f2a65a', tw: 1.22, pose: HIP, skin: '#f2bd94', top: '#fff6e4', roll: 1, shoe: '#3a2a2a', leg: '#e9d8bb',
  hip: skirt('#a83f2c', 36, 16, 30) + folds(36, 30) + apron('#fffaf0', 30, 16) + n(ci(3, 14, 5) + ci(12, 21, 3), '#ead9bb'),
- head: skull('#f2bd94') + face('open', 'cross', 'smirk', blush) + kerch('#d93a26') + dots([[-2, -16], [8, -13], [-13, -12], [-17, 0]], 2, '#ffe9c0'),
+ game: 1, head: (F = face('open', 'cross', 'smirk')) => skull('#f2bd94') + blush + F + kerch('#d93a26') + dots([[-2, -16], [8, -13], [-13, -12], [-17, 0]], 2, '#ffe9c0'),
  hf: at(0, 0, 8, pole(66, 40, 5, '#c98b4a') + p('M-15,-68Q-20,-104 0,-108Q20,-104 15,-68Q0,-60 -15,-68Z', '#dba463') + p('M-13,-84Q-13,-97 0,-97Q13,-97 13,-84Q0,-78 -13,-84Z', '#c9762e') + l('M-6,-92L-3,-85M1,-93L4,-86', '#ffe0a0', 2.4))},
 {id: 'vasco', set: 0, name: 'Vasco', pt: 'Sargaceiro', en: 'Seaweed gatherer', moves: ['Mareada', 'Galhapão'], bg: '#4aa7a3', pose: HIP, skin: '#d99a6c', top: '#f3e8cf', leg: '#d99a6c', shoe: '#d99a6c', tw: 1.05,
  hip: p('M-14,-10H14Q20,4 27,20Q0,28 -26,20Q-19,4 -14,-10Z', '#f3e8cf') + folds(20, 24) + p('M-15,-11Q0,-7 15,-12V-3Q0,2 -15,-2Z', '#2f2630', 2.2) + p(rc(4, -10, 7, 7), '#d9b04a', 1.8),
  chest: dots([[6, -30], [6, -23], [6, -16]], 1.6, INK) + l('M-8,-26L-5,-20L-2,-26', '#1f6f78', 2),
- head: skull('#d99a6c') + p('M-15,3Q-13,16 4,18Q17,16 18,6Q12,10 9,9Q0,10 -5,5Z', '#4a3326') + face('open', 'flat', 'none', l('M6,12Q9,14 13,12', '#ffd9b8', 2.2)) + p('M-30,2Q-24,-6 -17,-9Q-13,-27 3,-26Q17,-24 18,-10Q25,-9 28,-5Q10,-4 -8,-2Q-18,6 -30,2Z', '#e8c65a') + l('M-17,-9Q0,-13 18,-10', INK, 2),
- hf: at(0, 0, 14, pole(58, 44, 5, '#a9763f') + p('M-20,-58H20Q26,-86 0,-108Q-26,-86 -20,-58Z', 'none') + lines(['M-20,-68Q0,-60 21,-68M-20,-80Q0,-72 20,-80M-14,-94Q0,-88 14,-94M-10,-60Q-16,-84 0,-106M10,-60Q16,-84 0,-106M0,-58V-106'], '#fff6e4', 2) + n('M-16,-64Q-8,-84 2,-70Q10,-86 16,-64Q0,-56 -16,-64Z', '#4f7a3a') + l('M-10,-66Q-12,-50 -16,-46M6,-64Q8,-48 4,-42', '#4f7a3a', 4))},
+ game: 1, head: (F = face('open', 'flat', 'none', l('M6,12Q9,14 13,12', '#ffd9b8', 2.2))) => skull('#d99a6c') + p('M-15,3Q-13,16 4,18Q17,16 18,6Q12,10 9,9Q0,10 -5,5Z', '#4a3326') + F + p('M-30,2Q-24,-6 -17,-9Q-13,-27 3,-26Q17,-24 18,-10Q25,-9 28,-5Q10,-4 -8,-2Q-18,6 -30,2Z', '#e8c65a') + l('M-17,-9Q0,-13 18,-10', INK, 2),
+ hf: at(0, 0, 14, pole(58, 44, 5, '#a9763f') + p('M-20,-58H20Q26,-86 0,-108Q-26,-86 -20,-58Z', 'none') + lines(['M-20,-68Q0,-60 21,-68M-20,-80Q0,-72 20,-80M-14,-94Q0,-88 14,-94M-10,-60Q-16,-84 0,-106M10,-60Q16,-84 0,-106M0,-58V-106'], '#a8743a', 2) + n('M-16,-64Q-8,-84 2,-70Q10,-86 16,-64Q0,-56 -16,-64Z', '#4f7a3a') + l('M-10,-66Q-12,-50 -16,-46M6,-64Q8,-48 4,-42', '#4f7a3a', 4))},
 {id: 'tino', set: 0, name: 'Tino', pt: 'Careto', en: 'Carnival masked man', moves: ['Chocalhada', 'Entrudo'], bg: '#7a4bb0', pose: [-8, 84, 128, -70, -30, 66, -20, -20, -64], lift: 16, skin: '#d99a6c', top: '#d93a26', leg: '#d93a26', shoe: '#3a2a2a', hand: '#3a2a2a', tw: 1.15,
  chest: [[-32, '#ffc93c'], [-25, '#2f8f4e'], [-18, '#d93a26'], [-11, '#ffc93c'], [-4, '#2f8f4e']].map(([y, c]) => p(`M-16,${y - 4}H16L17,${y + 5}L12,${y + 2}L9,${y + 7}L5,${y + 2}L1,${y + 7}L-3,${y + 2}L-7,${y + 7}L-11,${y + 2}L-16,${y + 6}Z`, c, 1.8)).join(''),
  hip: p('M-16,-6H16L20,12L14,7L10,14L5,8L0,15L-5,8L-10,14L-14,7L-20,12Z', '#ffc93c') + [-12, 0, 12].map(x => at(x, 0, x, p('M-4,0H4L6,11H-6Z', '#c99a3a', 2) + n(ci(0, 13, 2), INK))).join(''),
@@ -200,6 +200,9 @@ const C = [
  head: skull('#d0996a') + n('M-13,3Q-10,17 4,17.500Q17,15 17.500,4Q12,8 9,6Q0,7 -13,3Z', '#6b4a3a', .55) + face('happy', 'up', 'grin', blush) + hair.short('#4a2f22') + p('M-16,-12Q-15,-29 1,-29Q17,-28 17,-13Z', '#4a4038') + p('M-27,-13Q-25,-5 0,-11Q24,-14 28,-8Q29,-17 18,-16Q0,-18 -18,-15Q-26,-17 -27,-13Z', '#4a4038') + l('M-15,-16Q0,-20 17,-17', '#8a7a62', 3.400)},
 ];
 
+/* Faces the game changes to. The normal one is the default of each head. */
+const MOOD = {atk: face('open', 'cross', 'open'), hurt: l('M0,-2L6,4M6,-2L0,4M10,-2L16,4M16,-2L10,4', INK, 2.6) + MOUTH.open};
+
 /* ---------- One figure, as SVG standing on y = 0 ---------- */
 const go = (x, y, a, L) => [x + Math.sin(a * rad) * L, y + Math.cos(a * rad) * L];
 const limb = (a, w, c) => { const d = 'M' + a.map(q => q.map(v => v.toFixed(1)).join(',')).join('L'); return l(d, INK, w + 5) + l(d, c, w); };
@@ -216,8 +219,8 @@ function figure(ch) {
     return {h, s: limb([s, el2], 12 * aw, up) + limb([el2, h], 9 * aw, c.roll || c.sleeve == 'none' ? c.skin : c.top) + (c.cuff ? limb([go(el2[0], el2[1], e, 12), go(el2[0], el2[1], e, 13)], 9 * aw, c.cuff) : '') + p(ci(h[0], h[1], 7.6 * Math.sqrt(aw)), hand)}; };
   const F = arm(aF, eF, 1), B = arm(aB, eB, -1), hipAt = s => s ? at(0, hy, 0, W != 1 ? `<g transform="scale(${W} 1)">${s}</g>` : s) : '';
   const torso = at(0, hy, ln, `<g transform="scale(${W} 1)">${p('M-13,-30Q-9,-39 0,-39Q9,-39 13,-30L13,2Q0,7 -13,2Z', c.top)}${c.chest || ''}${n('M-13,-30L-13,2Q-9,4 -5,4L-8,-36Q-11,-34 -13,-30Z', INK, .13)}</g>`);
-  const hd = at(nk[0] + 3, nk[1] - 13, ln * .3, (c.head)), hb = c.hb ? at(nk[0] + 3, nk[1] - 13, ln * .3, c.hb) : '';
+  const hd = at(nk[0] + 3, nk[1] - 13, ln * .3, typeof c.head == 'function' ? c.head() : c.head), hb = c.hb ? at(nk[0] + 3, nk[1] - 13, ln * .3, c.hb) : '';
   const held = (h, s) => s ? at(h[0], h[1], 0, s) : '';
   return `<g transform="translate(${c.dx || 0} 0)">` + `<g transform="scale(${c.S})"${c.ghost ? ' opacity=".94"' : ''}>` + (c.back || '') + (c.long ? '' : B.s) + held(B.h, c.hbk) + leg(lB, kB, -4 * W) + leg(lF, kF, 4 * W) + (c.cover || torso + hipAt(c.hip)) + hb + hd + held(F.h, c.hf) + F.s + '</g>' + (c.front || '') + '</g>'; }
 
-module.exports = {C, figure, INK, SETS: ['From here', 'Who arrived', 'Who left', 'Legends']};
+module.exports = {C, O, MOOD, figure, INK, SETS: ['From here', 'Who arrived', 'Who left', 'Legends']};
