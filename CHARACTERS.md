@@ -1,6 +1,7 @@
 # Character ideas
 
-Ideas for the Portuguese cast (ZAR-7). Nothing here is decided until the owner
+Ideas for the Portuguese cast (ZAR-7): twelve traditional fighters, five foreigners
+living in Portugal and five Portuguese from abroad, 22 in all. Nothing here is decided until the owner
 picks the first fighters (ZAR-8).
 
 ## Rules for the cast
@@ -15,7 +16,7 @@ picks the first fighters (ZAR-8).
   changes with the language; the job and the translation do.
 - **Tone:** warm and funny. We laugh with the tradition, not at it.
 
-## The twelve
+## The twelve from here
 
 | Name | Say it | Job | From | Weapon | Fights like |
 | --- | --- | --- | --- | --- | --- |
@@ -110,6 +111,97 @@ to the feet and an enormous hood. Only the light of her lantern shows inside.
 2. *Silêncio* (Silence): everybody stops for a moment, because fado is about to be
    sung.
 
+## The ten who came and went
+
+Portugal is also the people who moved here and the people who left. The tournament
+is held in **August**, when the emigrants come home, so everybody is in the country
+at the same time.
+
+| Name | Say it | Who | Weapon | Fights like |
+| --- | --- | --- | --- | --- |
+| **Iara** (f) | ee-AH-ra | Brazilian capoeira teacher, living in Porto | Her feet | Never stands still, long kicks |
+| **Jandira** (f) | zhan-DEE-ra | Cape Verdean cook, living in Amadora | Pot and ladle | Slow start, then dances faster and faster |
+| **Quinn** (f) | kwin | American digital nomad, living in Lisbon | Laptop | Stuns from afar, weak up close |
+| **Oleh** (m) | OH-leh | Ukrainian engineer who works in construction, living in Leiria | Spirit level | Strong and exact |
+| **Kiran** (m) | KEE-ran | Nepali delivery rider, living in Lisbon | Bicycle and thermal bag | The fastest of all |
+| **Fernanda** (f) | fer-NAN-da | Portuguese building caretaker in Paris | Broom and a ring of keys | Sweeps you off your feet, throws |
+| **Sonia** (f) | SOH-nya | Portuguese hotel housekeeper in Switzerland | Sheets and laundry trolley | Traps, perfect timing |
+| **Xavier** (m) | sha-vee-EHR | Portuguese bricklayer in Luxembourg | Trowel and bricks | Builds cover, heavy hits |
+| **Eddie** (m) | EH-dee | Fisherman in New Bedford, from an Azorean family | Anchor on a chain | Drags you towards him |
+| **Paco** (m) | PAH-koo | Madeiran baker back from Caracas | Hot arepas | Recovers, hard to finish off |
+
+### Outfits, specials and jokes
+
+**Iara, the capoeira teacher.** White trousers, coloured cord, bare feet. Argues
+with everybody about whether it is a *trem* or a *comboio*.
+1. *Meia-Lua* (Half Moon): a wide spinning kick that hits both sides.
+2. *Ginga* (Sway): the next attack misses her and she answers with a kick.
+
+**Jandira, the cook.** Headwrap, striped woven cloth at the waist, apron. Nobody
+leaves her kitchen hungry, not even the person she has just beaten.
+1. *Cachupa*: a ladle of hot stew that stays on the floor and burns.
+2. *Funaná*: the accordion starts and she gets faster with every hit she lands.
+
+**Quinn, the digital nomad.** Headphones, linen shirt, huge iced coffee, a yoga mat
+on her back. Has lived here for three years and still says *obrigado*.
+1. *Wi-Fi*: three rings of signal; the third one stuns.
+2. *Café Duplo* (Double Coffee): very fast for five seconds, then tired for two.
+
+**Oleh, the engineer.** Embroidered shirt under a high-visibility vest, hard hat.
+The crowd shouts his name and he thinks they are saying *olé*. Corrects everybody's
+Portuguese grammar, and he is right.
+1. *Andaime* (Scaffold): a platform rises under him, for attacks from above.
+2. *Nível* (Spirit Level): one slow, exact blow that breaks any block.
+
+**Kiran, the delivery rider.** Helmet, rain jacket, square bag on his back, a
+patterned Nepali *topi* for the winning pose. Knows every street in Lisbon better
+than the people born there.
+1. *Entrega Rápida* (Fast Delivery): rides through the opponent and out the other
+   side.
+2. *Cinco Estrelas* (Five Stars): five stars fly out in a fan.
+
+**Fernanda, the caretaker.** Flowered housecoat, slippers, keys that jingle as she
+walks. Sees everything, knows everybody, and mixes French and Portuguese in the same
+sentence.
+1. *Vassourada* (Broom Sweep): low and wide, trips anyone standing.
+2. *Fora Daqui* (Out You Go): grabs the opponent by the collar and throws them out.
+
+**Sonia, the housekeeper.** Spotless hotel uniform, watch on her wrist, red scarf.
+Always arrives five minutes early, and is shocked that nobody else does.
+1. *Lençol* (Sheet): flies out and wraps the opponent up for a moment.
+2. *Hora Suíça* (Swiss Time): everything slows down except her.
+
+**Xavier, the bricklayer.** High-visibility vest, sunglasses, gold chain, moustache.
+Has spent twenty summers building a house in the village and will show you the
+photos.
+1. *Agosto* (August): a horn sounds and three suitcases fall off the roof rack of
+   his car.
+2. *Casa de Sonho* (Dream House): a brick wall with a stone lion on top. It stops
+   shots until it is broken.
+
+**Eddie, the fisherman.** Orange oilskins, baseball cap, rubber boots. Half his
+words are English and he is sure they are Portuguese.
+1. *Âncora* (Anchor): thrown on its chain, pulls the opponent in.
+2. *Bacalhau* (Salt Cod): one enormous slap with a whole dried cod.
+
+**Paco, the baker.** Apron, rolled-up sleeves, baseball cap. Gets up before everyone
+else, wherever he lives.
+1. *Arepa*: a hot disc that bounces along the floor.
+2. *Regresso* (The Return): goes back to where he was three seconds ago, with some
+   life recovered.
+
+### Handling the stereotypes
+
+- Joke about habits and situations (August, coffee, punctuality, mixed languages),
+  which people tell about themselves. Never about skin, accents, poverty, papers or
+  crime.
+- Everyone is good at their job and proud of it, and anyone can win.
+- The jokes fall on those who left as much as on those who arrived, and Portuguese
+  habits are fair game too.
+- Before release, show each one to somebody from that community.
+- Earthquakes hit Venezuela in 2026, with Portuguese people among the victims. No
+  falling buildings or shaking ground anywhere near Paco.
+
 ## Who to build first
 
 1. **Dora and Vasco** replace Brasa and Maré. Fire and water stay, so most of the
@@ -117,7 +209,9 @@ to the feet and an enormous hood. Only the light of her lantern shows inside.
    *Mareada*. Only *Galhapão* is new.
 2. **Tino and Zeca** next: the two most different to play, and nobody else has
    them.
-3. **Rita and Bento** complete a first cast of six.
+3. **Fernanda and Kiran** complete a first cast of six, so that those who left and
+   those who arrived are there from the start.
+4. **Rita, Bento, Xavier and Iara** after that.
 
 Tino, Vasco and Luz have the strongest outlines, so any of them could be the face of
 the game.
@@ -136,6 +230,8 @@ the game.
 | Miranda, above the Douro cliffs | Nuno | Vultures circling |
 | Faial, lighthouse and volcano | Luz | The beam sweeps, whales far away |
 | Fado house at night | Alma | Candles, a guitarist |
+| Village party in August | The five from abroad | Cars with foreign plates, fireworks |
+| Lisbon street with a construction site | Oleh, Kiran, Quinn | Cranes, trams, scooters |
 | Popular saints' street party | Gaspar | Paper garlands, grilled sardines |
 
 Things to throw could change with the arena: sardine crates, bread baskets, cork
@@ -164,8 +260,15 @@ Checked against these pages on 23 December 2026:
 - Padeira: [Infopédia](https://www.infopedia.pt/$padeira-de-aljubarrota)
 - Amolador (apron, pipes, sparks): [Diário de Notícias](https://www.dn.pt/sociedade/amolador-do-bolho-com-candidatura-aceite-na-rede-nacional-do-patrimnio-cultural-imaterial)
 
+- Foreigners in Portugal: [Pordata](https://ffms.pt/sites/default/files/2025-12/18.12.2025%20PR%20Pordata%20Migra%C3%A7%C3%B5es.pdf).
+  Brazil, Ukraine, Cape Verde and Nepal are among the largest communities
+- Caretakers in Paris: [La nouvelle revue du travail](https://journals.openedition.org/nrt/15815)
+- Portuguese work in Switzerland: [Renascença](https://rr.pt/noticia/mundo/2020/04/26/covid-19-ha-centenas-de-empregadas-de-limpeza-portuguesas-na-suica-sem-trabalho-nem-apoios/190681/)
+- Madeirans and bakeries in Venezuela: [Observador](https://observador.pt/opiniao/o-drama-da-comunidade-portuguesa-na-venezuela/)
+- New Bedford fishermen: [RTP Açores](https://acores.rtp.pt/?p=30801)
+
 Not checked, so look at photographs before drawing: the pauliteiro's outfit in
-detail, the clothes of the pavement layer, the cork harvester and the baker, and the
+detail, the clothes of the pavement layer, the cork harvester and the baker, the outfits of the ten who came and went, and the
 saying about the sharpener and the rain. Luz is an invention: the cape was everyday
 wear for Azorean women, not a lighthouse keeper's uniform.
 

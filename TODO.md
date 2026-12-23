@@ -15,7 +15,7 @@ too hard, and how do the sounds come across. The numbers are in `MV`, `LV` and
 
 Needs from the owner: who comes first, from [CHARACTERS.md](CHARACTERS.md). The
 suggestion is Dora and Vasco in place of Brasa and Maré, since most of the moves
-carry over, then Tino and Zeca. More than two fighters also needs a choice of
+carry over, then Tino and Zeca, then Fernanda and Kiran. More than two fighters also needs a choice of
 opponent (see "Tuning" in [CLAUDE.md](CLAUDE.md)).
 
 ## [P2] ZAR-9: Portuguese arenas

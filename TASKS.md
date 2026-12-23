@@ -22,5 +22,5 @@ reused, and never renumbered.
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
-| ZAR-7 | Ideas for Portuguese characters | done | 2026-12-23 |
+| ZAR-7 | Ideas for Portuguese characters, immigrants and emigrants included | done | 2026-12-23 |
 | ZAR-1 | First playable version | done | 2026-12-23 |
