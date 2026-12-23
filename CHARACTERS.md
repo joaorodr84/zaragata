@@ -3,8 +3,8 @@
 Ideas for the Portuguese cast (ZAR-7): twelve traditional fighters, five foreigners
 living in Portugal, five Portuguese from abroad and eight legends from history, 30 in
 all. The drawings come from [designs/](designs) (ZAR-11).
-Dora and Vasco are in the game (ZAR-8). The others wait until the owner
-picks the next ones (ZAR-12).
+All thirty are in the game (ZAR-8, ZAR-12). Some specials became simpler there: what
+[README.md](README.md) says is what they do.
 
 ![All thirty characters](designs/cast.svg)
 
@@ -295,21 +295,10 @@ On the bench: **Bocas**, after Bocage, who fights with insults (*mandar bocas* m
 to throw jibes); **Minto**, after Fernão Mendes Pinto, whose moves may or may not
 have happened (*minto* means "I lie").
 
-## Who to build first
-
-1. **Dora and Vasco** replace Brasa and Maré. Fire and water stay, so most of the
-   current moves carry over: ember to *Pão Quente*, uppercut to *Fornada*, wave to
-   *Mareada*. Only *Galhapão* is new.
-2. **Tino and Zeca** next: the two most different to play, and nobody else has
-   them.
-3. **Fernanda and Kiran** complete a first cast of six, so that those who left and
-   those who arrived are there from the start.
-4. **Virato** as the first boss, then **Nando Pessoas**, the most original of the
-   legends.
-5. **Rita, Bento, Xavier and Iara** after that.
+## The face of the game
 
 Tino, Vasco and Luz have the strongest outlines, so any of them could be the face of
-the game.
+the game. The legends are meant to be bosses, but for now anybody can choose them.
 
 ## Arenas
 

@@ -31,5 +31,23 @@ can be played, to find out whether it is fun before spending time on art.*
   further, and the computer was taught to keep that distance.
 - Dora won 182 of the first 300 rounds, so her power went from 1 to 0.95: 301 to 298
   in 600.
+
+## Era 2: Thirty fighters, and nobody unbeatable
+
+*In plain words: the whole cast entered the game with sixty specials, and a machine
+played more than 130,000 rounds to make sure nobody beats everybody.*
+
+- Specials are built from a few pieces (a strike, a thing in the arena, an effect), so a
+  new fighter is mostly a line of numbers. Sixty separate functions were rejected.
+- `tools/balance.js` runs the rules of `index.html` without drawing. A copy of the rules
+  was rejected, because it would drift from the game.
+- In the first tournament win rates went from 24% (Xavier) to 84% (Nando Pessoas).
+- Tuning only on Normal gave 48% to 53% there, but on Hard Alma won 82% and Kiran 33%.
+  Two rules changed: only plain hits give energy, since whoever shot most never ran out,
+  and special strikes wear a guard down twice as fast, since Hard blocked them all.
+- Tuned on both levels together: 43% to 57% on Normal, 43% to 56% on Hard. Closer on one
+  level alone was possible, and turned down.
+- The simulator also found a crash: a counter could knock down an attacker in the middle
+  of their own move.
 - Not yet checked: how it feels to play, the sound, and the touch controls on a
   real device.

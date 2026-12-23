@@ -1,6 +1,6 @@
 # Zaragata
 
-A 2.5D arena fighting game in the style of Little Fighter: two fighters, a floor
+A 2.5D arena fighting game in the style of Little Fighter: thirty fighters, a floor
 with depth, crates to throw and special moves from short key combos. One plain
 HTML/CSS/JavaScript file: no framework, no build step. Open
 [index.html](index.html) in a browser to play. See [README.md](README.md) for the
@@ -77,10 +77,9 @@ it.
 [designs/characters.js](designs/characters.js) is the source of how every fighter
 looks: SVG path strings hung on the game's own joints, in the game's units.
 `node designs/build.js` writes them to `designs/svg/` and to one sheet,
-`designs/cast.svg`, and copies the fighters marked `game: 1` into the `LOOK` block of
-`index.html`, so the game stays one file. Never edit any of those by hand. A fighter in
-the game has a `head` that takes the face, because the face changes when they attack or
-are hurt. In a pose, keep the front hand clear of
+`designs/cast.svg`, and copies all of them into the `LOOK` block of `index.html`, so the
+game stays one file. Never edit any of those by hand. `face()` marks the face inside a
+head, because the game changes it when they attack or are hurt. In a pose, keep the front hand clear of
 the face.
 
 ## The game loop
@@ -93,18 +92,35 @@ all three to line up.
 
 ## Tuning
 
-- `HERO`: the fighters. Speeds, power (`pow` multiplies damage), the names of their
-  two special moves, and `mv` for moves that differ from the common ones.
-- `NAME`: what a special is called on the screen.
-- `MV`: every move. Length, the frames that can hit, reach, height, damage,
-  push, energy cost.
-- Projectiles have their own damage, in `shoot()`.
-- `LV`: the computer's three levels (reaction time and how often it blocks, hits,
-  dodges and uses specials).
+- `KIT`: the fighters, by the `id` of their design. Style, walking and running speed and
+  the two specials. The comment above it explains every field.
+- `STYLE`: how a fighter hits (`pole`, `blade`, `fist`, `kick`, `heavy`), as changes to
+  the common moves in `MV`.
+- `put()`: anything that flies, waits or lies on the floor. `eff()`: what a fighter is
+  under for a while (`slow`, `fast`, `rev`, `angry`, `arm`, `copy`, `rage`, `roar`, `fog`).
+- `AN`: the pose of each kind of special. `ART`: the drawings of what is thrown.
+- `LV`: the computer's three levels (reaction time and how often it blocks, hits, dodges
+  and uses specials). `use`, `when` and `r` in each special tell it when to use them.
+- `TUNE`: damage given and taken by each fighter. Never by hand: see "Balance".
 
-A new fighter needs an entry in `HERO`, moves in `MV`, poses in `pose()` and a design
-with `game: 1` (see "Character designs"), in the same order as `HERO`. Much of the code still assumes exactly two fighters (`f.h` is
-0 or 1, and the opponent is `1 - hero`), so a third one starts with that.
+A new fighter needs a design, an entry in `KIT` and, if the specials are of a new kind, a
+pose in `AN` and a drawing in `ART`. The selection screen fills itself.
+
+## Balance
+
+Nobody may beat everybody. `node tools/balance.js` plays all the pairings with the rules
+in `index.html` and no drawing. After any change to a fighter, a move or the computer:
+
+1. `node tools/balance.js --rounds 20`, then the same with `--level 2` for Hard (a minute
+   each). If someone is outside 40% to 60%, change the move first.
+2. `node tools/balance.js --tune 7 --rounds 24` (some ten minutes) writes `TUNE`, counting
+   Normal and Hard the same.
+3. `node tools/balance.js --rounds 200 --write` (ten to fifteen minutes) writes
+   [BALANCE.md](BALANCE.md) and `balance/`. Commit them with the change.
+
+Aim for every fighter between 42% and 58% on both levels and, on Normal, no pairing
+beyond about 80%. Tuning Normal alone is not enough: the first time, Alma was at 49% there
+and won 82% on Hard.
 
 ## Drawing and sound
 
@@ -128,21 +144,8 @@ share one browser origin.
 ## Tests
 
 No automated suite. Open `index.html` and play the change, against the computer
-and with two players. `window.zaragata` exposes the game to the console. To check
-balance after touching `HERO`, `MV`, `shoot()` or the computer, run this there: 60
-rounds of computer against computer, printing wins as `[Dora, Vasco]`.
-
-```js
-{ const z = zaragata, w = [0, 0];
-  for (let r = 0; r < 60; r++) { z.set.hero = r % 2; z.match('demo');
-    while (z.G.phase != 'ko') z.tickOnce();
-    if (z.G.win >= 0) w[z.G.f[z.G.win].h]++; }
-  console.log(w); }
-```
-
-It only says how the computer does with each fighter, not how people do. Results
-move by several wins from one run to the next, so use 600 rounds before changing a
-number: at 600, Dora and Vasco were 301 to 298.
+and with two players. `window.zaragata` exposes the game to the console. The simulator
+in "Balance" also finds crashes, since it plays every special of every fighter.
 
 ## Comments
 

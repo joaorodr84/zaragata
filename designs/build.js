@@ -1,8 +1,8 @@
 /* Writes every design to designs/svg/, one sheet of all of them to designs/cast.svg, and
-   the fighters marked `game` into the LOOK block of index.html.
+   every fighter into the LOOK block of index.html.
    Run: node designs/build.js */
 'use strict';
-const fs = require('fs'), path = require('path'), {C, O, MOOD, figure, INK, SETS} = require('./characters.js');
+const fs = require('fs'), path = require('path'), {C, O, MOOD, figure, at, INK, SETS} = require('./characters.js');
 const out = path.join(__dirname, 'svg'), esc = s => s.replace(/&/g, '&amp;');
 fs.mkdirSync(out, {recursive: true});
 const VB = [-110, -194, 220, 212];
@@ -32,9 +32,19 @@ function flat(svg) {
     if (tag == 'g') st.push([m, o]);
     else { const f = a('fill'), s = a('stroke'); if (f == 'none' && !s) continue; res.push([a('d'), f == 'none' ? 0 : f, s || 0, s ? +a('stroke-width') : 0, o, m.map(v => +v.toFixed(3))]); } }
   return res; }
-const look = C.filter(c => c.game).map(d => { const c = {...O, ...d};
-  return {id: c.id, tw: c.tw, aw: c.aw || 1, skin: c.skin, top: c.top, leg: c.leg, shoe: c.shoe, hand: c.hand || c.skin, roll: c.roll || 0, hip: flat(c.hip), chest: flat(c.chest), prop: flat(c.hf), head: {idle: flat(c.head()), atk: flat(c.head(MOOD.atk)), hurt: flat(c.head(MOOD.hurt))}}; });
+const rad = Math.PI / 180;
+const look = C.map(d => { const c = {...O, ...d}, [lF, kF, lB, kB] = c.pose.slice(5), dep = (a, b) => Math.cos(a * rad) * 23 + Math.cos(b * rad) * 24;
+  /* back and cover are drawn from the ground up; the game hangs everything from the hip */
+  const hy = Math.max(dep(lF, kF), dep(lB, kB)) + 6 + (c.lift || 0), up = s => s ? at(0, hy, 0, s) : '', [h0, h1 = ''] = c.head.split(/<g class="f">.*?<\/g>/s), f = (c.head.match(/<g class="f">(.*?)<\/g>/s) || [])[1];
+  const k = {id: c.id, name: c.name, pt: c.pt, en: c.en, set: c.set, bg: c.bg, tw: c.tw, skin: c.skin, top: c.sleeve == 'none' ? c.skin : c.top, body: c.top, leg: c.leg, shoe: c.shoe, hand: c.hand || c.skin,
+    aw: c.aw, S: c.S, big: c.big, calf: c.calf, knee: c.knee, lift: c.lift && c.ghost ? c.lift : 0, long: c.long, roll: c.roll || c.sleeve == 'none' ? 1 : 0,
+    back: c.id == 'nando' ? 0 : flat(up(c.back)), cover: flat(up(c.cover)), hb: flat(c.hb), hip: flat(c.hip), chest: flat(c.chest), prop: flat(c.hf && at(0, 0, -(c.tilt || 0), c.hf)), prop2: flat(c.hbk), h0: flat(h0), face: flat(f), h1: flat(h1), front: c.id == 'zeca' ? flat(c.front) : 0};
+  for (const q in k) if (!k[q] && q != 'set' || Array.isArray(k[q]) && !k[q].length || q == 'S' && k[q] == 1) delete k[q];
+  return k; });
+const I = [1, 0, 0, 1, 0, 0].join(), slim = a => Array.isArray(a) ? a.map(q => q[5].join() == I ? (q[4] == 1 ? q.slice(0, 4) : q.slice(0, 5)) : q) : a;
+for (const k of look) for (const q in k) k[q] = slim(k[q]);
+const mood = {atk: slim(flat(MOOD.atk)), hurt: slim(flat(MOOD.hurt))};
 const page = path.join(__dirname, '..', 'index.html'), html = fs.readFileSync(page, 'utf8'), re = /(\/\* LOOK:start[^\n]*\n)[\s\S]*?(\/\* LOOK:end \*\/)/;
 if (!re.test(html)) throw Error('index.html has no LOOK block');
-fs.writeFileSync(page, html.replace(re, (_, a, z) => a + 'const LOOK=[\n' + look.map(k => JSON.stringify(k)).join(',\n') + '];\n' + z));
-console.log(C.length + ' designs, ' + look.length + ' in the game');
+fs.writeFileSync(page, html.replace(re, (_, a, z) => a + 'const LOOK=[\n' + look.map(k => JSON.stringify(k)).join(',\n') + '];\nconst MOOD=' + JSON.stringify(mood) + ';\n' + z));
+console.log(C.length + ' designs');

@@ -9,15 +9,8 @@ Priorities run from `[P1]` (do next) to `[P4]` (parked).
 Only a person can judge this. Play each level and two players, and note: do the
 punches feel satisfying, are the specials easy to pull off, is Normal too easy or
 too hard, and how do the sounds come across. The numbers are in `MV`, `LV` and
-`hurt()` (the freeze and shake on impact).
-
-## [P1] ZAR-12: Build the next fighters
-
-Tino and Zeca, then Fernanda and Kiran, with Virato as the first boss, unless the
-owner prefers others from [CHARACTERS.md](CHARACTERS.md). First the code has to allow
-more than two: a choice of fighter and of opponent, and no more `1 - hero`. The
-drawings are ready in [designs/](designs): mark a fighter with `game: 1`, make its
-`head` take the face, and run `node designs/build.js`.
+`hurt()` (the freeze and shake on impact). With thirty fighters, note also who is boring,
+who is confusing and whose specials feel unfair: the simulator cannot say.
 
 ## [P2] ZAR-9: Portuguese arenas
 
@@ -44,6 +37,11 @@ tap.
 ## [P3] ZAR-6: Fighters from the Deficientezinho world
 
 The main cast is Portuguese (ZAR-7), so these would be guests. Needs
-from the owner: who fights, and with which moves. In the code, it starts with
-allowing more than two fighters and a choice of opponent (see "Tuning" in
-[CLAUDE.md](CLAUDE.md)).
+from the owner: who fights, and with which moves. How to add a fighter is in
+"Tuning" in [CLAUDE.md](CLAUDE.md).
+
+## [P4] ZAR-14: Make the legends bosses to unlock
+
+Now anybody can choose them. The idea in [CHARACTERS.md](CHARACTERS.md) is that they are
+statues who climb down, met as bosses and unlocked by beating them. Needs a mode with a
+sequence of opponents, and progress saved in the browser.
