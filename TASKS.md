@@ -3,7 +3,7 @@
 Every task carries an ID of the form `ZAR-<n>`. IDs are assigned once, never
 reused, and never renumbered.
 
-**Next ID to assign: `ZAR-7`**
+**Next ID to assign: `ZAR-11`**
 
 ## Open
 
@@ -14,9 +14,13 @@ reused, and never renumbered.
 | ZAR-4 | Check that the name Zaragata is free | open | |
 | ZAR-5 | Check the touch controls on a real phone and tablet | open | |
 | ZAR-6 | Fighters from the Deficientezinho world | open | |
+| ZAR-8 | Choose and build the first Portuguese fighters | open (needs the owner to choose) | |
+| ZAR-9 | Portuguese arenas | open | |
+| ZAR-10 | Play in Portuguese or English | open | |
 
 ## Done
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
+| ZAR-7 | Ideas for Portuguese characters | done | 2026-12-23 |
 | ZAR-1 | First playable version | done | 2026-12-23 |

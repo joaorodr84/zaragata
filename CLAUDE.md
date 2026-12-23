@@ -64,6 +64,14 @@ There is no `package.json` and no version number. Git history is the record.
 The genre and the feel come from Little Fighter; the fighters, names, moves and
 art must be our own. Never copy its characters, sprites or sounds.
 
+## A Portuguese game
+
+The cast, outfits, jobs, arenas and move names are Portuguese. Fighters' names must
+be easy to say in English, and names of fighters and moves are never translated:
+the translation goes next to them. The rules and the ideas are in
+[CHARACTERS.md](CHARACTERS.md). Check an outfit against photographs before drawing
+it.
+
 ## The game loop
 
 The rules run in fixed steps of 1/60 s (`step()`), apart from drawing (`draw()`),

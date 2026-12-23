@@ -20,5 +20,7 @@ can be played, to find out whether it is fun before spending time on art.*
   it always chose a punch at that distance. Giving it the choice raised that to
   42, and Brasa's wins to 45 of 60, so Brasa's power went from 1.08 to 0.96 and
   the ember from 10 to 9 damage. That left it at 36 to 24.
+- The owner chose the direction: a Portuguese game, with traditional outfits, jobs
+  and places. Twelve character ideas were written down before drawing any.
 - Not yet checked: how it feels to play, the sound, and the touch controls on a
   real device.
