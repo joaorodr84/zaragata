@@ -1,0 +1,24 @@
+# Building Zaragata
+
+**Project report · 23 December 2026**
+
+This is not [CHANGELOG.md](CHANGELOG.md): it is the engineering story, grouped
+by era.
+
+## Era 1: Two fighters and a terrace
+
+*In plain words: the idea of a game like Little Fighter became a small fight that
+can be played, to find out whether it is fun before spending time on art.*
+
+- The game was built outside this repository, then imported whole in its first
+  commit.
+- Fighters are drawn from joint angles in code. Hand-drawn sprites were left out:
+  each fighter would need dozens before the first punch could be tried.
+- Online play was left out of the first version; two players share a keyboard.
+- The fighters are two new characters. The Deficientezinho world comes later.
+- The computer hardly ever used Brasa's uppercut (3 times in 60 rounds), because
+  it always chose a punch at that distance. Giving it the choice raised that to
+  42, and Brasa's wins to 45 of 60, so Brasa's power went from 1.08 to 0.96 and
+  the ember from 10 to 9 damage. That left it at 36 to 24.
+- Not yet checked: how it feels to play, the sound, and the touch controls on a
+  real device.
