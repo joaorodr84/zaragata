@@ -3,7 +3,7 @@
 Every task carries an ID of the form `ZAR-<n>`. IDs are assigned once, never
 reused, and never renumbered.
 
-**Next ID to assign: `ZAR-11`**
+**Next ID to assign: `ZAR-12`**
 
 ## Open
 
@@ -22,5 +22,6 @@ reused, and never renumbered.
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
+| ZAR-11 | Designs for the thirty characters | done | 2026-12-23 |
 | ZAR-7 | Ideas for Portuguese characters, immigrants, emigrants and legends included | done | 2026-12-23 |
 | ZAR-1 | First playable version | done | 2026-12-23 |

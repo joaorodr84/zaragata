@@ -17,7 +17,9 @@ Needs from the owner: who comes first, from [CHARACTERS.md](CHARACTERS.md). The
 suggestion is Dora and Vasco in place of Brasa and Maré, since most of the moves
 carry over, then Tino and Zeca, then Fernanda and Kiran,
 with Virato as the first boss. More than two fighters also needs a choice of
-opponent (see "Tuning" in [CLAUDE.md](CLAUDE.md)).
+opponent (see "Tuning" in [CLAUDE.md](CLAUDE.md)). The drawings are in
+[designs/](designs) and use the same skeleton as the game: `body()` has to learn to
+draw them, with `new Path2D(d)` for each path.
 
 ## [P2] ZAR-9: Portuguese arenas
 

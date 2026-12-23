@@ -2,8 +2,11 @@
 
 Ideas for the Portuguese cast (ZAR-7): twelve traditional fighters, five foreigners
 living in Portugal, five Portuguese from abroad and eight legends from history, 30 in
-all. Nothing here is decided until the owner
+all. The drawings come from [designs/](designs) (ZAR-11).
+Nothing here is decided until the owner
 picks the first fighters (ZAR-8).
+
+![All thirty characters](designs/cast.svg)
 
 ## Rules for the cast
 

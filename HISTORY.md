@@ -24,5 +24,7 @@ can be played, to find out whether it is fun before spending time on art.*
   and places. Twelve character ideas were written down before drawing any,
   then ten more: foreigners living in Portugal and Portuguese from abroad,
   and eight legends with names close to those of historical figures.
+- All thirty were drawn as paths on the game's own joints instead of as separate
+  pictures, so a drawing can move into the game without being redrawn.
 - Not yet checked: how it feels to play, the sound, and the touch controls on a
   real device.

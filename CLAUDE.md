@@ -72,6 +72,14 @@ the translation goes next to them. The rules and the ideas are in
 [CHARACTERS.md](CHARACTERS.md). Check an outfit against photographs before drawing
 it.
 
+## Character designs
+
+[designs/characters.js](designs/characters.js) is the source of how every fighter
+looks: SVG path strings hung on the game's own joints, in the game's units.
+`node designs/build.js` writes them to `designs/svg/` and to one sheet,
+`designs/cast.svg`. Never edit those by hand. In a pose, keep the front hand clear of
+the face.
+
 ## The game loop
 
 The rules run in fixed steps of 1/60 s (`step()`), apart from drawing (`draw()`),
