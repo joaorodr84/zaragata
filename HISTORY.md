@@ -82,3 +82,19 @@ first who is not a person.*
   was tuned again: 43.0% to 55.5% on Normal, 43.5% to 57.4% on Hard, Galo at 53.5% on Normal.
 - The simulator plays single rounds, and he rises once per match, so in a best of three he
   should be a little weaker than these numbers say.
+
+## Era 5: A run that carries into the jump
+
+*In plain words: a running jump now goes forward even if the direction is let go just
+before jumping, which is the natural thing to do.*
+
+- A running jump went straight up unless the direction was still held on the very frame
+  of the jump. The run now carries into a jump for 15 frames: at full speed while still
+  held that way, at a slower one when let go or reversed.
+- Fighters can also turn in the air, which changes where they face and kick but not where
+  they are going.
+- In headless Chrome with two players, letting go before the jump moved 0 units before and
+  152 now; holding moves about 310, and a standing jump stays in place.
+- It changes a move everybody has, so all thirty-one were tuned again. Over 200 rounds a
+  pair, Normal runs from 42.9% (Alma) to 56.7% (Kiran) and Hard from 42.9% to 58.8%. The
+  worst pairing is 83%.

@@ -287,12 +287,12 @@ zepovo:['fist',2.25,5,
 /* Damage given and taken, set by tools/balance.js so that nobody runs away with it.
    Do not guess: change a move, run it again and copy what it prints. */
 /* TUNE:start */
-const TUNE={dora:[1.015,0.985],vasco:[1.061,0.942],tino:[1.053,0.949],rita:[0.904,1.106],bento:[1.047,0.956],zeca:[1.008,0.993],
- mila:[1.05,0.953],gaspar:[0.912,1.097],hugo:[0.954,1.049],nuno:[1.005,0.995],luz:[0.962,1.039],alma:[0.886,1.129],
- galo:[0.97,1.031],iara:[1.086,0.921],jandira:[0.933,1.072],quinn:[0.95,1.053],oleh:[1.138,0.881],kiran:[0.905,1.106],
- fernanda:[1.172,0.852],sonia:[0.912,1.097],xavier:[1.108,0.903],eddie:[1.06,0.944],paco:[0.925,1.081],virato:[1.085,0.921],
- nando:[0.863,1.16],camos:[1.116,0.897],fonso:[1.065,0.939],bastian:[1.06,0.945],inez:[0.876,1.142],maria:[0.944,1.061],
- zepovo:[1.089,0.918]};
+const TUNE={dora:[1.015,0.985],vasco:[1.06,0.943],tino:[1.055,0.947],rita:[0.9,1.111],bento:[1.048,0.955],zeca:[1.012,0.989],
+ mila:[1.051,0.952],gaspar:[0.919,1.088],hugo:[0.961,1.041],nuno:[1.013,0.987],luz:[0.954,1.047],alma:[0.884,1.132],
+ galo:[0.974,1.027],iara:[1.086,0.921],jandira:[0.932,1.073],quinn:[0.952,1.051],oleh:[1.129,0.888],kiran:[0.907,1.104],
+ fernanda:[1.17,0.854],sonia:[0.908,1.102],xavier:[1.102,0.908],eddie:[1.061,0.943],paco:[0.934,1.071],virato:[1.086,0.92],
+ nando:[0.864,1.159],camos:[1.105,0.906],fonso:[1.059,0.945],bastian:[1.063,0.942],inez:[0.876,1.142],maria:[0.945,1.06],
+ zepovo:[1.086,0.921]};
 /* TUNE:end */
 const HERO=LOOK.map(k=>{const[style,walk,run,s1,s2]=KIT[k.id],[pow,def]=TUNE[k.id]||[1,1];return{id:k.id,name:k.name,style,walk,run,pow,def,mv:{...STYLE[style],s1,s2}}});
 const mv=(f,m=f.mv)=>f.H.mv[m];
@@ -478,16 +478,18 @@ function stepF(f,o,k){
   if(k.run&&!f.hold)f.run=true;
   f.vx=k.x*(f.run?f.H.run:sp);f.vz=k.z*sp*.72;
   const s=k.x||k.z?'move':'idle';if(s!=f.st){f.st=s;f.t=0}
-  if(f.run&&f.anim%7==0)puff(f.x-f.dir*14,2,f.z);
+  if(f.run){f.ran={t:G.fr,d:f.dir};if(f.anim%7==0)puff(f.x-f.dir*14,2,f.z)}
   if(k.D&&!f.hold){go(f,'def');f.run=false}
-  else if(k.pJ&&!f.hold){go(f,'air');f.y=1;f.vy=11.4;f.vx=k.x*(f.run?7:3.3);f.vz=k.z*1.8;f.run=false;SFX.jump();puff(f.x,2,f.z)}
+  else if(k.pJ&&!f.hold){go(f,'air');f.y=1;f.vy=11.4;/* a run carries into the jump for a quarter of a second, even if the direction was let go or
+     reversed to press it: in full while still held that way, a bit less otherwise */
+   const r=f.ran&&G.fr-f.ran.t<=15?f.ran.d:0;f.vx=r?r*(k.x==r?7:4):k.x*3.3;f.ran=0;f.vz=k.z*1.8;f.run=false;SFX.jump();puff(f.x,2,f.z)}
   else if(k.pA){
    if(f.hold)act(f,'toss');
    else{const near=Math.abs(o.x-f.x)<mv(f,'jab1').reach+14&&Math.abs(o.z-f.z)<22&&!['down','fall'].includes(o.st),b=!near&&G.cr.find(b=>!b.hold&&b.y<4&&Math.abs(b.x-f.x)<50&&Math.abs(b.z-f.z)<24);
     if(b){b.hold=f;f.hold=b;b.by=null;f.run=false}
     else if(f.run){act(f,'dash');f.vx=f.dir*7.5;f.vz=0;f.run=false}else{act(f,'jab1');f.vx=f.dir*.8;f.vz=0}}}}
  else if(f.st=='def'){f.vx*=.8;f.vz=0;if(!k.D&&f.t>7)go(f,'idle');if(k.pA&&!k.sp&&f.t>4&&!k.D)act(f,'jab1')}
- else if(f.st=='air'){if(k.pA)act(f,'kick')}
+ else if(f.st=='air'){if(k.x)f.dir=k.x;if(k.pA)act(f,'kick')} /* turns in the air, keeps its way */
  else if(f.st=='atk'){
   const m=mv(f);
   if(f.mv=='kick'){}

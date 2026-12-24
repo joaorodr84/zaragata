@@ -16,6 +16,12 @@ Open work is listed in [TODO.md](TODO.md).
   if he is beaten with 30 energy left, he gets up from the roasting dish.
 - Every key can be changed, for each player and for pause and rematch, with up to two keys
   per action, and each special can have a key of its own. The choice is kept in the browser.
+- Fighters can turn around in mid-air without changing where the jump takes them.
+
+### Fixed
+
+- A jump taken from a run carries forward, even if the direction is let go or reversed just
+  before. It used to go straight up.
 
 ## 2026-12-23
 

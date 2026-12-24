@@ -4,9 +4,9 @@ Everybody against everybody, computer against computer, with the real rules of t
 Written by `node tools/balance.js --write` on 24 de dezembro de 2026. Do not edit by hand.
 
 - **Rounds:** 93,000 on Normal (200 for each of the 465 pairings, half from each side), and 46,500 on Hard.
-- **Win rates on Normal:** from 43.0% (Alma) to 55.5% (Nando Pessoas). 50% is perfectly even.
+- **Win rates on Normal:** from 42.9% (Alma) to 56.7% (Kiran). 50% is perfectly even.
 - **Margin of error:** about ±1.3 points for a fighter and ±7 for a single pairing, so small differences mean nothing.
-- **Average round:** 37 seconds. Double knock-outs: 52. Rounds that hit the three minute limit: 0.
+- **Average round:** 37 seconds. Double knock-outs: 54. Rounds that hit the three minute limit: 0.
 
 This says how the computer does with each fighter, not how people do. Fighters whose
 strength is timing, such as Iara's *Ginga*, may be stronger in good hands, and people
@@ -16,37 +16,37 @@ learn to avoid tricks that always work on the computer.
 
 | # | Fighter | Group | Wins on Normal | Won-lost | Wins on Hard | Specials a round (first / second) | Life left when winning | Best against | Worst against |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Nando Pessoas** | Legends | 55.5% | 3,327-2,673 | 46.7% | 4.0 / 5.6 | 41% | Bento 79% | Jandira 22% |
-| 2 | **Kiran** | Who arrived | 55.4% | 3,319-2,675 | 43.5% | 2.9 / 4.7 | 34% | Bastian 71% | Iara 40% |
-| 3 | **Mila** | From here | 55.0% | 3,295-2,700 | 45.3% | 2.8 / 5.3 | 31% | Iara 73% | Virato 32% |
-| 4 | **Iara** | Who arrived | 54.7% | 3,282-2,713 | 47.1% | 2.7 / 0.6 | 31% | Tino 78% | Mila 27% |
-| 5 | **Oleh** | Who arrived | 54.1% | 3,247-2,751 | 45.5% | 3.3 / 1.0 | 33% | Luz 72% | Virato 39% |
-| 6 | **Galo** | From here | 53.5% | 3,208-2,787 | 43.5% | 5.2 / 0.5 | 22% | Paco 73% | Virato 32% |
-| 7 | **Fernanda** | Who left | 53.4% | 3,200-2,797 | 47.9% | 1.9 / 0.7 | 31% | Bento 67% | Nando Pessoas 40% |
-| 8 | **Rita** | From here | 53.0% | 3,180-2,814 | 48.0% | 6.6 / 1.3 | 33% | Dora 75% | Xavier 36% |
-| 9 | **Virato** | Legends | 53.0% | 3,178-2,819 | 51.7% | 3.7 / 2.0 | 33% | Xavier 74% | Zeca 25% |
-| 10 | **Camos** | Legends | 52.6% | 3,151-2,844 | 47.8% | 2.5 / 3.7 | 31% | Gaspar 70% | Nando Pessoas 30% |
-| 11 | **Jandira** | Who arrived | 51.5% | 3,092-2,907 | 46.3% | 4.6 / 2.3 | 36% | Nando Pessoas 78% | Mila 35% |
-| 12 | **Sonia** | Who left | 51.5% | 3,088-2,910 | 44.5% | 4.8 / 3.5 | 34% | Nando Pessoas 70% | Xavier 33% |
-| 13 | **Fonso** | Legends | 50.7% | 3,039-2,958 | 57.4% | 1.8 / 0.9 | 31% | Gaspar 66% | Vasco 37% |
-| 14 | **Xavier** | Who left | 50.4% | 3,025-2,971 | 50.6% | 6.2 / 1.1 | 31% | Sonia 67% | Virato 26% |
-| 15 | **Tino** | From here | 50.4% | 3,023-2,976 | 48.6% | 1.3 / 3.8 | 31% | Alma 66% | Iara 23% |
-| 16 | **Hugo** | From here | 49.9% | 2,993-3,005 | 49.4% | 5.0 / 2.6 | 31% | Nando Pessoas 75% | Oleh 33% |
-| 17 | **Ze Povo** | Legends | 49.8% | 2,986-3,013 | 49.3% | 2.3 / 1.0 | 30% | Tino 73% | Mila 28% |
-| 18 | **Maria Fontes** | Legends | 49.6% | 2,975-3,024 | 52.1% | 3.9 / 3.1 | 29% | Alma 64% | Virato 31% |
-| 19 | **Vasco** | From here | 49.5% | 2,966-3,027 | 50.0% | 6.1 / 0.9 | 30% | Jandira 65% | Rita 26% |
-| 20 | **Zeca** | From here | 49.5% | 2,969-3,030 | 49.2% | 3.6 / 1.4 | 32% | Virato 75% | Mila 28% |
-| 21 | **Inez** | Legends | 49.1% | 2,942-3,052 | 48.7% | 5.2 / 2.7 | 33% | Bastian 64% | Oleh 34% |
-| 22 | **Paco** | Who left | 48.5% | 2,908-3,090 | 50.9% | 6.2 / 3.4 | 35% | Bastian 73% | Galo 27% |
-| 23 | **Quinn** | Who arrived | 47.5% | 2,851-3,146 | 54.7% | 4.9 / 2.9 | 33% | Bastian 75% | Sonia 35% |
-| 24 | **Gaspar** | From here | 46.9% | 2,811-3,186 | 52.7% | 2.6 / 3.6 | 31% | Luz 75% | Camos 31% |
-| 25 | **Nuno** | From here | 46.4% | 2,781-3,215 | 51.7% | 1.1 / 3.0 | 29% | Gaspar 60% | Virato 30% |
-| 26 | **Luz** | From here | 46.1% | 2,763-3,232 | 55.8% | 3.4 / 4.0 | 30% | Alma 66% | Gaspar 25% |
-| 27 | **Bastian** | Legends | 45.6% | 2,733-3,265 | 51.7% | 3.3 / 0.8 | 23% | Bento 71% | Nando Pessoas 21% |
-| 28 | **Bento** | From here | 45.0% | 2,696-3,298 | 54.2% | 1.9 / 2.8 | 26% | Gaspar 62% | Nando Pessoas 21% |
-| 29 | **Dora** | From here | 44.9% | 2,692-3,305 | 54.4% | 5.3 / 0.6 | 29% | Nuno 59% | Rita 26% |
-| 30 | **Eddie** | Who left | 44.2% | 2,647-3,347 | 53.9% | 3.7 / 1.3 | 32% | Nuno 62% | Nando Pessoas 30% |
-| 31 | **Alma** | From here | 43.0% | 2,581-3,418 | 56.9% | 6.8 / 2.1 | 31% | Bastian 61% | Oleh 30% |
+| 1 | **Kiran** | Who arrived | 56.7% | 3,398-2,598 | 44.7% | 2.9 / 4.6 | 34% | Bastian 83% | Galo 42% |
+| 2 | **Mila** | From here | 56.4% | 3,383-2,610 | 42.9% | 2.7 / 5.4 | 32% | Jandira 74% | Virato 33% |
+| 3 | **Nando Pessoas** | Legends | 56.4% | 3,383-2,616 | 45.8% | 4.0 / 5.6 | 41% | Camos 79% | Gaspar 27% |
+| 4 | **Galo** | From here | 55.4% | 3,318-2,675 | 44.5% | 5.2 / 0.5 | 22% | Ze Povo 69% | Virato 30% |
+| 5 | **Iara** | Who arrived | 54.8% | 3,284-2,710 | 45.5% | 2.8 / 0.6 | 31% | Luz 78% | Mila 35% |
+| 6 | **Virato** | Legends | 53.1% | 3,187-2,811 | 52.5% | 3.7 / 2.0 | 33% | Xavier 79% | Zeca 26% |
+| 7 | **Fernanda** | Who left | 52.7% | 3,158-2,838 | 46.0% | 2.0 / 0.7 | 30% | Gaspar 68% | Nando Pessoas 33% |
+| 8 | **Oleh** | Who arrived | 51.8% | 3,108-2,892 | 44.2% | 3.3 / 1.0 | 32% | Luz 67% | Iara 35% |
+| 9 | **Camos** | Legends | 51.8% | 3,105-2,891 | 43.6% | 2.5 / 3.7 | 31% | Bento 71% | Nando Pessoas 22% |
+| 10 | **Sonia** | Who left | 51.7% | 3,103-2,893 | 44.8% | 4.8 / 3.5 | 33% | Eddie 73% | Mila 35% |
+| 11 | **Zeca** | From here | 51.0% | 3,056-2,941 | 48.8% | 3.6 / 1.4 | 31% | Virato 74% | Mila 29% |
+| 12 | **Rita** | From here | 50.9% | 3,052-2,943 | 49.2% | 6.5 / 1.3 | 33% | Alma 69% | Maria Fontes 34% |
+| 13 | **Tino** | From here | 50.4% | 3,022-2,975 | 47.9% | 1.2 / 3.8 | 31% | Luz 68% | Iara 26% |
+| 14 | **Paco** | Who left | 50.3% | 3,018-2,979 | 54.4% | 6.1 / 3.4 | 36% | Bastian 77% | Xavier 37% |
+| 15 | **Hugo** | From here | 50.2% | 3,013-2,986 | 52.8% | 5.1 / 2.6 | 31% | Nando Pessoas 71% | Tino 38% |
+| 16 | **Inez** | Legends | 50.1% | 3,003-2,991 | 48.9% | 5.3 / 2.7 | 34% | Bastian 64% | Hugo 40% |
+| 17 | **Jandira** | Who arrived | 50.0% | 3,000-2,997 | 48.1% | 4.6 / 2.3 | 36% | Nando Pessoas 72% | Mila 27% |
+| 18 | **Maria Fontes** | Legends | 49.5% | 2,969-3,026 | 51.6% | 3.9 / 3.1 | 29% | Rita 66% | Virato 34% |
+| 19 | **Fonso** | Legends | 49.5% | 2,970-3,029 | 54.5% | 1.9 / 0.9 | 31% | Gaspar 69% | Mila 32% |
+| 20 | **Vasco** | From here | 49.1% | 2,945-3,049 | 48.6% | 6.1 / 0.9 | 30% | Iara 62% | Kiran 27% |
+| 21 | **Ze Povo** | Legends | 48.9% | 2,931-3,068 | 49.0% | 2.3 / 0.9 | 30% | Luz 67% | Galo 31% |
+| 22 | **Xavier** | Who left | 48.5% | 2,906-3,091 | 49.0% | 6.2 / 1.1 | 30% | Quinn 74% | Virato 21% |
+| 23 | **Gaspar** | From here | 47.7% | 2,860-3,137 | 54.3% | 2.5 / 3.6 | 30% | Nando Pessoas 74% | Fonso 31% |
+| 24 | **Nuno** | From here | 46.9% | 2,814-3,184 | 54.2% | 1.1 / 3.0 | 29% | Luz 63% | Virato 31% |
+| 25 | **Bastian** | Legends | 46.3% | 2,774-3,221 | 49.8% | 3.3 / 0.8 | 23% | Xavier 74% | Kiran 17% |
+| 26 | **Quinn** | Who arrived | 46.0% | 2,758-3,241 | 54.2% | 4.9 / 2.9 | 33% | Bastian 73% | Xavier 26% |
+| 27 | **Luz** | From here | 45.7% | 2,742-3,257 | 57.4% | 3.5 / 4.0 | 30% | Alma 64% | Iara 22% |
+| 28 | **Eddie** | Who left | 45.3% | 2,713-3,283 | 55.1% | 3.7 / 1.3 | 31% | Nuno 66% | Nando Pessoas 27% |
+| 29 | **Dora** | From here | 45.1% | 2,703-3,293 | 55.1% | 5.3 / 0.7 | 29% | Nuno 63% | Virato 26% |
+| 30 | **Bento** | From here | 45.0% | 2,701-3,296 | 53.7% | 2.0 / 2.8 | 26% | Gaspar 62% | Camos 30% |
+| 31 | **Alma** | From here | 42.9% | 2,569-3,425 | 58.8% | 6.7 / 2.1 | 32% | Bastian 65% | Kiran 28% |
 
 ## Pairings
 
@@ -54,31 +54,31 @@ How often the stronger of the two wins:
 
 | The stronger one wins at most | Pairings |
 | --- | --- |
-| 55% (even) | 178 (38%) |
-| 60% | 314 (68%) |
-| 65% | 392 (84%) |
-| 70% | 436 (94%) |
-| 79% (the worst) | 465 (100%) |
+| 55% (even) | 164 (35%) |
+| 60% | 315 (68%) |
+| 65% | 398 (86%) |
+| 70% | 441 (95%) |
+| 83% (the worst) | 465 (100%) |
 
 The fifteen most lopsided:
 
 | Winner | Loser | Wins |
 | --- | --- | --- |
-| Nando Pessoas | Bento | 79.0% |
-| Nando Pessoas | Bastian | 79.0% |
-| Jandira | Nando Pessoas | 78.0% |
-| Iara | Tino | 77.5% |
-| Zeca | Virato | 75.0% |
-| Gaspar | Luz | 75.0% |
-| Quinn | Bastian | 75.0% |
-| Rita | Dora | 74.5% |
-| Rita | Vasco | 74.5% |
-| Hugo | Nando Pessoas | 74.5% |
-| Iara | Luz | 74.5% |
-| Virato | Xavier | 74.0% |
-| Nando Pessoas | Vasco | 73.5% |
-| Mila | Iara | 73.3% |
-| Gaspar | Nando Pessoas | 73.0% |
+| Kiran | Bastian | 83.0% |
+| Virato | Xavier | 79.0% |
+| Nando Pessoas | Camos | 78.5% |
+| Iara | Luz | 78.3% |
+| Paco | Bastian | 77.0% |
+| Virato | Dora | 74.0% |
+| Zeca | Virato | 74.0% |
+| Xavier | Quinn | 74.0% |
+| Iara | Tino | 73.8% |
+| Mila | Jandira | 73.5% |
+| Gaspar | Nando Pessoas | 73.5% |
+| Bastian | Xavier | 73.5% |
+| Nando Pessoas | Eddie | 73.5% |
+| Nando Pessoas | Bastian | 73.5% |
+| Kiran | Vasco | 73.3% |
 
 Every pairing is in [balance/matchups.csv](balance/matchups.csv): the row's win rate
 against the column. The ranking is in [balance/fighters.csv](balance/fighters.csv).

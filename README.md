@@ -30,6 +30,7 @@ computer; push the stick to its edge to run.
 | Hit, hit, hit | Three-hit combo; the last one knocks down |
 | Double-tap left or right | Run |
 | Hit while running | Dash strike |
+| Jump while running | Leap forward, even if you let go or turn around |
 | Jump, hit | Flying kick |
 | Hit next to a crate | Pick it up; hit again to throw |
 | Block, left or right, hit | First special |
