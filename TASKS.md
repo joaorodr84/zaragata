@@ -3,7 +3,7 @@
 Every task carries an ID of the form `ZAR-<n>`. IDs are assigned once, never
 reused, and never renumbered.
 
-**Next ID to assign: `ZAR-21`**
+**Next ID to assign: `ZAR-22`**
 
 ## Open
 
@@ -23,6 +23,7 @@ reused, and never renumbered.
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
+| ZAR-21 | Wordmark files, a second browser icon and the logo on the page | done | 2026-12-24 |
 | ZAR-17 | Logo, wordmark and browser icon | done | 2026-12-24 |
 | ZAR-20 | Make a running jump carry forward | done | 2026-12-24 |
 | ZAR-18 | Galo, the Barcelos rooster, as a fighter | done | 2026-12-24 |

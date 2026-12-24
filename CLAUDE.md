@@ -37,7 +37,7 @@ The same way as Sem Travões and FlipStack. Address:
 https://jogar.deficientezinho.pt/zaragata/ (not live until ZAR-15 is done).
 
 - A Railway service, in the same project as the other games, runs `server.js`. It serves
-  only `index.html` and answers `/healthz`. It uses its generated `*.up.railway.app`
+  only `index.html` and `favicon.ico`, and answers `/healthz`. It uses its generated `*.up.railway.app`
   domain, never a custom one.
 - A Cloudflare Worker named `jogar` (in no repo, it serves all the games) forwards
   `/zaragata/` to that service and takes the prefix off. A game is a line in its `GAMES`
@@ -102,15 +102,18 @@ the face.
 ## Logo
 
 An angular rooster: beige or near-black body, red comb, green beak, with the name in brush
-letters. `node brand/build.js` writes every version to `brand/` and the browser icon into
-the `ICON` block of `index.html`; never edit those by hand. The PNGs are the SVGs rendered
+letters. `node brand/build.js` writes every version to `brand/` (`logo/` is the rooster,
+`wordmark/` the name, `combined/` both, `favicon/` the small sizes) and copies the browser
+icon and the logo of the page into the `ICON` and `LOGO` blocks of `index.html`; never edit
+those by hand. The PNGs are the SVGs rendered
 at twice their size.
 
 - Beige rooster on dark is the main one; the dark rooster is for light grounds. Never an
   outline around it: the owner turned that down.
 - The transparent versions keep the full size and margin of the ones with a background.
   Never crop them. Not on red, green or mid tones, where the comb or the beak is lost.
-- `favicon` is a drawing of its own, with a bigger beak and eye, for 48 pixels and under.
+- `favicon` is a drawing of its own, with a bigger beak and eye, for 48 pixels and under. The page
+  uses the beige one; `favicon-alternative`, with the dark rooster, is not connected.
 
 ## The game loop
 

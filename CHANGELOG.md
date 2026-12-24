@@ -12,7 +12,8 @@ Open work is listed in [TODO.md](TODO.md).
 ### Added
 
 - A logo: an angular rooster with a red comb and a green beak, and the name in brush
-  letters. It is the icon of the page in the browser and on a phone's home screen.
+  letters. It is at the top of the game, and it is the icon of the page in the browser and
+  on a phone's home screen.
 - **Galo**, the Barcelos rooster, the thirty-first fighter. His *Cocorocó* is a crow whose
   shockwave grows as it goes. With *Milagre* he flies up spurs first and, once per match,
   if he is beaten with 30 energy left, he gets up from the roasting dish.

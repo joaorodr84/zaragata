@@ -111,4 +111,6 @@ colours of the Portuguese flag.*
 - On light grounds a beige rooster needed an outline, which the owner did not like. A
   near-black body solved it without one, and is closer to the real Barcelos rooster.
 - At 16 pixels the beak vanished, so the browser icon is a separate, simpler drawing.
+- The logo sits on a dark panel at the top of the game, because the comb and the beak are
+  lost on the blue of the page.
 - The game's own screens still have the old look (ZAR-19).

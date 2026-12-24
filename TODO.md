@@ -20,8 +20,9 @@ At https://jogar.deficientezinho.pt/zaragata/. The server is ready in the reposi
 
 The owner finds the layout childish too. Title, selection screen, buttons, bars and fonts,
 following the logo in `brand/`: near-black, beige and red, with a
-little green. The page title becomes the logo with the name (the beige transparent one). The fighters stay as they are for now: he likes them
-and wants to come back to them later.
+little green. The logo is already at the top, on a dark panel that should melt into the new
+background. The fighters stay as they are for now: he likes them and wants to come back to
+them later.
 
 ## [P1] ZAR-2: Tune how the hits feel and the computer's levels
 
