@@ -18,13 +18,13 @@ reused, and never renumbered.
 | ZAR-15 | Put the game online at jogar.deficientezinho.pt/zaragata | in progress (needs the owner on Railway and Cloudflare) | |
 | ZAR-14 | Make the legends bosses to unlock | open | |
 | ZAR-17 | Logo, wordmark and browser icon | in progress (needs the owner to choose) | |
-| ZAR-18 | Galo, the Barcelos rooster, as a fighter | open (next, after ZAR-17) | |
 | ZAR-19 | A less childish look for the game's screens | open | |
 
 ## Done
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
+| ZAR-18 | Galo, the Barcelos rooster, as a fighter | done | 2026-12-24 |
 | ZAR-16 | Let every key be changed, for accessibility | done | 2026-12-24 |
 | ZAR-13 | Simulate all the fights and even out the thirty fighters | done | 2026-12-23 |
 | ZAR-12 | Put the other twenty-eight fighters in the game | done | 2026-12-23 |

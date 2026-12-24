@@ -65,3 +65,20 @@ reach the old ones or who play with an assistive device.*
   elsewhere gives up, and a button removes a key.
 - Checked in headless Chrome with dispatched key events. Not yet tried on a physical
   keyboard or with an assistive device.
+
+## Era 4: A rooster joins
+
+*In plain words: the painted rooster of Barcelos became the thirty-first fighter, and the
+first who is not a person.*
+
+- The owner asked for him, with a crow as a shockwave and a second power out of the legend.
+  Two were offered: rising from the roasting dish, or turning a hit back on whoever gave
+  it. He chose the first; the other is kept in [CHARACTERS.md](CHARACTERS.md).
+- Rising is part of a normal special and paid for with its energy, so whoever plays him
+  chooses between using it and saving for it. Bastian also comes back, but has to prepare it.
+- He kept the common skeleton: wings replace the forearms, claws replace the shoes, and a
+  beak replaces the mouth when he attacks or is hurt. A separate body was not needed.
+- At first he won 60.6% on Normal, so the crow went from 12 to 11 damage before everybody
+  was tuned again: 43.0% to 55.5% on Normal, 43.5% to 57.4% on Hard, Galo at 53.5% on Normal.
+- The simulator plays single rounds, and he rises once per match, so in a best of three he
+  should be a little weaker than these numbers say.

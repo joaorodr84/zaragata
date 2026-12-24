@@ -29,6 +29,8 @@ const BROW = {cross: l('M-3,-7L7,-4.5M10,-4.5L17,-7'), up: l('M-2,-8Q3,-11 7,-8M
 const MOUTH = {smile: l('M4,10Q9,14.5 14,9'), grin: p('M3,8.5H15Q14,15 9,15Q4,15 3,8.5Z', '#fff', 2), grim: l('M5,12Q9,9.5 14,11.5'), open: p(el(9, 11.5, 4, 3.4), '#7a2230', 2), small: l('M7,11.5H12'), smirk: l('M5,11.5Q11,13 15,8.5'), none: ''};
 /* Marked, so that build.js can cut the face out and the game can change it */
 const face = (e = 'open', b = 'flat', m = 'smile', x = '') => `<g class="f">${EYE[e] + BROW[b] + MOUTH[m] + x}</g>`;
+const wattle = p('M8,12Q3,24 9,26Q14,24 13,14Q19,25 21,18Q20,12 15,9Z', '#d9262e', 2.2);
+const BEAK = {shut: wattle + p('M9,4Q22,0 36,9Q24,13 10,13Z', '#f0b429', 2.4) + l('M12,9.5Q22,10 32,9'), open: p('M10,6L30,8L22,20L10,16Z', '#7a2230', 2) + wattle + p('M9,3Q24,-8 38,-3Q26,3 12,10Z', '#f0b429', 2.4) + p('M10,14Q20,14 30,21Q18,24 9,18Z', '#f0b429', 2.4)};
 const lash = l('M-1,-2L-4,-4M17,-2L19,-4', INK, 2), blush = n(ci(0, 8.5, 3) + ci(16, 7.5, 2.4), '#e8452c', .28);
 const stache = (c, w = 1) => p(`M${9 - 9 * w},9Q4,4.5 9,7Q14,4.5 ${9 + 8 * w},8.5Q13,11.5 9,9.6Q4,12 ${9 - 9 * w},9Z`, c, 2);
 const beard = (c, len = 24) => p(`M-13,2Q-14,${len * .8} 4,${len}Q18,${len - 2} 18,5Q14,9 9,7Q2,6 -4,8Q-9,6 -13,2Z`, c);
@@ -57,6 +59,8 @@ const O = {skin: '#f0c19b', leg: '#4b3a45', shoe: '#5a3a2a', pose: GUARD, tw: 1,
 /* ---------- The cast ----------
    dx: shift so that figure and props sit in the middle
    back: behind the body · hipB / hip: from the hip, behind and in front of the legs
+   wing: in place of forearm and hand, pointing down from the elbow · foot: in place of the shoe
+   mood: faces of their own when attacking and hurt, for who has no human mouth
    chest: on the torso · tilt: how far hf leans, so that the game can hold it upright · head · hb: behind the head · hf / hbk: held in front / back hand */
 const C = [
 /* From here */
@@ -113,6 +117,14 @@ const C = [
  head: skull('#e3a981') + face('shut', 'sad', 'open', lash) + hair.bun('#1f1a26') + p(ci(-13, -15, 5), '#fff', 1.8) + l(ci(-9, 12, 3), '#ffc93c', 2.4),
  front: lines(['M48,-104Q56,-112 64,-104T80,-104M52,-90Q59,-97 66,-90T80,-90'], '#ffd9b8', 3)},
 
+{id: 'galo', set: 0, name: 'Galo', pt: 'Galo de Barcelos', en: 'Barcelos rooster', moves: ['Cocorocó', 'Milagre'], bg: '#e9c46a', skin: '#37303f', top: '#37303f', leg: '#37303f', calf: '#f0b429', shoe: '#f0b429', tw: 1.2, pose: [2, 50, 78, -36, -10, 20, 0, -18, -24],
+ back: p('M-6,-50Q-34,-62 -40,-92Q-30,-84 -22,-84Q-14,-70 0,-66Z', '#d9262e') + p('M-4,-54Q-54,-60 -62,-100Q-58,-122 -40,-124Q-50,-106 -36,-92Q-24,-80 0,-74Z', '#37303f') + p('M-2,-60Q-40,-78 -40,-112Q-34,-134 -14,-130Q-28,-116 -20,-100Q-14,-86 2,-80Z', '#2f6fb5') + p('M-6,-46Q-46,-40 -64,-64Q-64,-80 -52,-86Q-52,-70 -36,-64Q-20,-58 0,-62Z', '#ffc93c') + dots([[-52, -98], [-48, -84], [-38, -74], [-26, -67]], 2.4, '#fff') + dots([[-31, -112], [-28, -98], [-20, -86]], 2.2, '#ffc93c') + dots([[-54, -66], [-42, -56], [-28, -53]], 2.2, '#d9262e'),
+ hip: p('M-15,-8H15Q21,4 17,13L10,8L5,16L-1,9L-7,16L-11,8L-18,12Q-20,2 -15,-8Z', '#37303f') + dots([[-9, 2], [0, 3], [9, 2]], 1.8, '#fff'),
+ chest: p('M-13,-33Q0,-42 14,-33L16,-26L10,-29L6,-25L1,-29L-4,-25L-8,-29L-15,-26Z', '#ffc93c', 2.2) + n('M3,-6Q-10,-13 -7,-21Q-3,-26 3,-20Q9,-26 12,-21Q14,-13 3,-6Z', '#d9262e') + dots([[3, -14], [-3, -19], [8, -19]], 1.5, '#fff'),
+ wing: p('M-7,-5Q0,-10 7,-4Q11,16 5,38Q-1,36 -2,30Q-6,34 -11,31Q-10,25 -11,22Q-16,23 -19,18Q-13,8 -7,-5Z', '#37303f') + l('M3,4Q5,16 3,28M-3,6Q-3,16 -6,24', '#ffc93c', 2.4) + dots([[-7, 9], [-12, 16]], 1.6, '#fff'),
+ foot: p('M-3,-5L4,-5L7,-1L18,2L17,6H-2L-13,1L-12,-3L-4,-1Z', '#f0b429', 2.2),
+ head: p('M-15,-9Q-27,-18 -20,-31Q-13,-30 -10,-24Q-13,-40 -2,-44Q5,-39 4,-29Q9,-41 19,-37Q22,-27 15,-15Z', '#d9262e') + skull('#37303f') + dots([[-11, -3], [-10, 5], [-5, 11]], 1.8, '#ffc93c') + `<g class="f">${EYE.open + l('M-3,-7L7,-4.5M10,-4.5L17,-7', '#ffc93c', 3) + BEAK.shut}</g>`,
+ mood: {atk: EYE.open + l('M-3,-7L7,-4.5M10,-4.5L17,-7', '#ffc93c', 3) + BEAK.open, hurt: l('M0,-2L6,4M6,-2L0,4M10,-2L16,4M16,-2L10,4', '#fff', 2.6) + BEAK.open}},
 /* Who arrived */
 {id: 'iara', set: 1, name: 'Iara', pt: 'Mestra de capoeira', en: 'Capoeira teacher, Brazil', moves: ['Meia-Lua', 'Ginga'], bg: '#f7c93c', pose: [-34, 30, 60, -60, -90, 104, 96, -8, -14], skin: '#8a5434', top: '#1f8f5a', sleeve: 'none', leg: '#fffaf0', shoe: '#8a5434',
  hip: p('M-13,-9H13V-2H-13Z', '#2f59b5', 2) + l('M-8,-2Q-12,12 -8,20M-5,-2Q-6,10 -1,17', INK, 6) + l('M-8,-2Q-12,12 -8,20M-5,-2Q-6,10 -1,17', '#2f59b5', 3),
@@ -213,11 +225,11 @@ function figure(ch) {
   const nk = go(0, hy, 180 - ln, 36), hand = c.hand || c.skin;
   const leg = (a, b, x) => {
     const k = go(x, hy, a, 23), f = go(k[0], k[1], b, 24), bare = c.leg == c.skin;
-    return limb([[x, hy], k, f], 13 * lw, c.leg) + (c.calf ? limb([k, f], 10 * lw, c.calf) : '') + (c.knee ? p(ci(k[0] + 2, k[1], 7.5), c.knee, 2.2) : '') + (c.big && !bare ? limb([go(k[0], k[1], b, 13), f], 13 * lw, c.shoe) : '') + limb([f, [f[0] + 9, f[1] + 1]], c.big ? 12 : 10, c.shoe); };
+    return limb([[x, hy], k, f], 13 * lw, c.leg) + (c.calf ? limb([k, f], 10 * lw, c.calf) : '') + (c.knee ? p(ci(k[0] + 2, k[1], 7.5), c.knee, 2.2) : '') + (c.big && !bare ? limb([go(k[0], k[1], b, 13), f], 13 * lw, c.shoe) : '') + (c.foot ? at(f[0], f[1], 0, c.foot) : limb([f, [f[0] + 9, f[1] + 1]], c.big ? 12 : 10, c.shoe)); };
   const sh = [nk[0] - 1, nk[1] + 7], sx = 6 * (W - 1);
   const arm = (a, e, d) => {
     const s = [sh[0] + d * sx, sh[1]], el2 = go(s[0], s[1], a, 18), h = go(el2[0], el2[1], e, 18), up = c.sleeve == 'none' ? c.skin : c.top;
-    return {h, s: limb([s, el2], 12 * aw, up) + limb([el2, h], 9 * aw, c.roll || c.sleeve == 'none' ? c.skin : c.top) + (c.cuff ? limb([go(el2[0], el2[1], e, 12), go(el2[0], el2[1], e, 13)], 9 * aw, c.cuff) : '') + p(ci(h[0], h[1], 7.6 * Math.sqrt(aw)), hand)}; };
+    return {h, s: c.wing ? limb([s, el2], 12 * aw, up) + at(el2[0], el2[1], -e, c.wing) : limb([s, el2], 12 * aw, up) + limb([el2, h], 9 * aw, c.roll || c.sleeve == 'none' ? c.skin : c.top) + (c.cuff ? limb([go(el2[0], el2[1], e, 12), go(el2[0], el2[1], e, 13)], 9 * aw, c.cuff) : '') + p(ci(h[0], h[1], 7.6 * Math.sqrt(aw)), hand)}; };
   const F = arm(aF, eF, 1), B = arm(aB, eB, -1), hipAt = s => s ? at(0, hy, 0, W != 1 ? `<g transform="scale(${W} 1)">${s}</g>` : s) : '';
   const torso = at(0, hy, ln, `<g transform="scale(${W} 1)">${p('M-13,-30Q-9,-39 0,-39Q9,-39 13,-30L13,2Q0,7 -13,2Z', c.top)}${c.chest || ''}${n('M-13,-30L-13,2Q-9,4 -5,4L-8,-36Q-11,-34 -13,-30Z', INK, .13)}</g>`);
   const hd = at(nk[0] + 3, nk[1] - 13, ln * .3, c.head), hb = c.hb ? at(nk[0] + 3, nk[1] - 13, ln * .3, c.hb) : '';

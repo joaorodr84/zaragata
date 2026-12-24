@@ -1,12 +1,12 @@
 # Character ideas
 
-Ideas for the Portuguese cast (ZAR-7): twelve traditional fighters, five foreigners
-living in Portugal, five Portuguese from abroad and eight legends from history, 30 in
+Ideas for the Portuguese cast (ZAR-7): thirteen traditional fighters, five foreigners
+living in Portugal, five Portuguese from abroad and eight legends from history, 31 in
 all. The drawings come from [designs/](designs) (ZAR-11).
-All thirty are in the game (ZAR-8, ZAR-12). Some specials became simpler there: what
+All thirty-one are in the game (ZAR-8, ZAR-12, ZAR-18). Some specials became simpler there: what
 [README.md](README.md) says is what they do.
 
-![All thirty characters](designs/cast.svg)
+![All thirty-one characters](designs/cast.svg)
 
 ## Rules for the cast
 
@@ -20,7 +20,7 @@ All thirty are in the game (ZAR-8, ZAR-12). Some specials became simpler there: 
   changes with the language; the job and the translation do.
 - **Tone:** warm and funny. We laugh with the tradition, not at it.
 
-## The twelve from here
+## The thirteen from here
 
 | Name | Say it | Job | From | Weapon | Fights like |
 | --- | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ All thirty are in the game (ZAR-8, ZAR-12). Some specials became simpler there: 
 | **Nuno** | NOO-noo | Pauliteiro / Stick dancer | Miranda do Douro | Two short sticks | Long, quick combos |
 | **Luz** | loosh | Faroleira / Lighthouse keeper | Faial, Azores | Hooded cape and lantern | Hides and surprises |
 | **Alma** | AL-ma | Fadista / Fado singer | Lisbon | Her voice | Weak punches, strong effects |
+| **Galo** | GAH-loo | Galo de Barcelos / Barcelos rooster | Barcelos, Minho | Spurs, wings and his voice | Kicks up close, crows from afar, hard to finish off |
 
 English speakers can read all of them as written; "Say it" is close to the
 Portuguese.
@@ -114,6 +115,18 @@ to the feet and an enormous hood. Only the light of her lantern shows inside.
 1. *Saudade* (Longing): a slow note that drains the opponent's energy.
 2. *Silêncio* (Silence): everybody stops for a moment, because fado is about to be
    sung.
+
+**Galo, the Barcelos rooster.** The painted clay rooster himself: black, with a red comb,
+hearts, coloured dots and a big tail. *Galo* simply means "rooster", and also the bump you
+get on your head in a fight.
+1. *Cocorocó* (Cock-a-doodle-doo): a crow so loud that its shockwave grows as it goes.
+2. *Milagre* (Miracle): flies up spurs first. Beaten with enough energy left, he lies on
+   a dish as a roast, then gets up and crows, once per match. In the legend, a pilgrim
+   sentenced to hang said the roast rooster on the judge's table would crow to prove him
+   innocent, and it did.
+
+In reserve, for him or for somebody else: *O Veredicto* (The Verdict), which turns the
+opponent's own hit back on them. The owner preferred the miracle.
 
 ## The ten who came and went
 
@@ -288,7 +301,7 @@ stubble. Complains about everything and does nothing, until he does.
 - No quotes from their books, only single words and well-known sayings.
 - They all lose with dignity, and the joke is one that a Portuguese schoolchild would
   get.
-- With 30 fighters, first letters repeat. The rule becomes: no two fighters with the
+- With 31 fighters, first letters repeat. The rule becomes: no two fighters with the
   same letter in the first cast.
 
 On the bench: **Bocas**, after Bocage, who fights with insults (*mandar bocas* means

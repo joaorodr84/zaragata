@@ -11,6 +11,9 @@ Open work is listed in [TODO.md](TODO.md).
 
 ### Added
 
+- **Galo**, the Barcelos rooster, the thirty-first fighter. His *Cocorocó* is a crow whose
+  shockwave grows as it goes. With *Milagre* he flies up spurs first and, once per match,
+  if he is beaten with 30 energy left, he gets up from the roasting dish.
 - Every key can be changed, for each player and for pause and rematch, with up to two keys
   per action, and each special can have a key of its own. The choice is kept in the browser.
 

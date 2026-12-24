@@ -24,21 +24,6 @@ Fighter. No icon may be a letter Z alone: it has been a war symbol since 2022.
 **Left:** the owner's choice, then light, dark and transparent versions, the browser icon,
 and the logo in the game.
 
-## [P1] ZAR-18: Galo, the Barcelos rooster, as a fighter
-
-The owner's idea, to be done right after ZAR-17. The thirty-first fighter, called just
-**Galo**.
-
-- **Cocorocó** (cock-a-doodle-doo): a crow that sends out a shockwave, the owner's
-  reference being Keiji in *Rooster Fighter*. The idea of a crow as a weapon is all we
-  take: the drawing, the wave and the name are ours.
-- The second special comes from the legend: a pilgrim sentenced to hang said that the
-  roast rooster on the judge's table would crow to prove him innocent, and it did.
-  To decide between, for example, getting up from the roasting dish once when beaten,
-  or a verdict that turns the opponent's hit back on them.
-- He needs a body of his own (wings, tail, spurs, the painted hearts), so check that the
-  poses and the joints hold up. Then the whole of "Balance" in [CLAUDE.md](CLAUDE.md).
-
 ## [P2] ZAR-19: A less childish look for the game's screens
 
 The owner finds the layout childish too. Title, selection screen, buttons, bars and fonts,
@@ -50,7 +35,7 @@ and wants to come back to them later.
 Only a person can judge this. Play each level and two players, and note: do the
 punches feel satisfying, are the specials easy to pull off, is Normal too easy or
 too hard, and how do the sounds come across. The numbers are in `MV`, `LV` and
-`hurt()` (the freeze and shake on impact). With thirty fighters, note also who is boring,
+`hurt()` (the freeze and shake on impact). With thirty-one fighters, note also who is boring,
 who is confusing and whose specials feel unfair: the simulator cannot say.
 
 ## [P2] ZAR-9: Portuguese arenas

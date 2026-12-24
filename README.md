@@ -1,6 +1,6 @@
 # Zaragata
 
-Thirty fighters and plenty of crates. A Portuguese fighting game: a browser brawler in
+Thirty-one fighters and plenty of crates. A Portuguese fighting game: a browser brawler in
 the style of Little Fighter, for one player against the computer or two on one keyboard.
 
 **Play:** open `index.html` in a browser. No install, no build step.
@@ -59,6 +59,7 @@ Choose both under the arena. Each has two specials; stronger ones cost more ener
 | **Nuno** | Pauliteiro (Stick dancer) | *Paulitada*: six very quick hits | *Volta*: spins through you and ends up behind |
 | **Luz** | Faroleira (Lighthouse keeper) | *Nevoeiro*: vanishes, appears behind you and strikes | *Capelinhos*: the ground erupts under you, if you stand still |
 | **Alma** | Fadista (Fado singer) | *Saudade*: a slow note that drains your energy and gives it to her | *Silêncio*: everybody stops: fado is about to be sung |
+| **Galo** | Galo de Barcelos (Barcelos rooster) | *Cocorocó*: a crow so loud that its shockwave grows as it goes | *Milagre*: flies up spurs first. Beaten with 30 energy left, he rises from the roasting dish, once per match |
 | **Iara** | Mestra de capoeira (Capoeira teacher, Brazil) | *Meia-Lua*: a wide spinning kick that hits both sides | *Ginga*: dodges the next hit and kicks back |
 | **Jandira** | Cozinheira (Cook, Cape Verde) | *Cachupa*: a ladle of stew that burns on the floor | *Funaná*: dances: faster and stronger for a while |
 | **Quinn** | Nómada digital (Digital nomad, USA) | *Wi-Fi*: a signal that stuns you for a moment | *Café Duplo*: very fast for a while, then tired |

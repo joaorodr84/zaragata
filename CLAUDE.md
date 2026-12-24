@@ -1,6 +1,6 @@
 # Zaragata
 
-A 2.5D arena fighting game in the style of Little Fighter: thirty fighters, a floor
+A 2.5D arena fighting game in the style of Little Fighter: thirty-one fighters, a floor
 with depth, crates to throw and special moves from short key combos. One plain
 HTML/CSS/JavaScript file: no framework, no build step. Open
 [index.html](index.html) in a browser to play. See [README.md](README.md) for the
@@ -95,7 +95,8 @@ looks: SVG path strings hung on the game's own joints, in the game's units.
 `node designs/build.js` writes them to `designs/svg/` and to one sheet,
 `designs/cast.svg`, and copies all of them into the `LOOK` block of `index.html`, so the
 game stays one file. Never edit any of those by hand. `face()` marks the face inside a
-head, because the game changes it when they attack or are hurt. In a pose, keep the front hand clear of
+head, because the game changes it when they attack or are hurt; `mood` gives a fighter faces of
+their own for that, and `wing` and `foot` replace the hand and the shoe (only Galo has them). In a pose, keep the front hand clear of
 the face.
 
 ## The game loop
@@ -113,7 +114,7 @@ all three to line up.
 - `STYLE`: how a fighter hits (`pole`, `blade`, `fist`, `kick`, `heavy`), as changes to
   the common moves in `MV`.
 - `put()`: anything that flies, waits or lies on the floor. `eff()`: what a fighter is
-  under for a while (`slow`, `fast`, `rev`, `angry`, `arm`, `copy`, `rage`, `roar`, `fog`).
+  under for a while (`slow`, `fast`, `rev`, `angry`, `arm`, `copy`, `rage`, `roar`, `fog`, `roast`).
 - `AN`: the pose of each kind of special. `ART`: the drawings of what is thrown.
 - `LV`: the computer's three levels (reaction time and how often it blocks, hits, dodges
   and uses specials). `use`, `when` and `r` in each special tell it when to use them.

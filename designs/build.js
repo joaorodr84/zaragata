@@ -33,15 +33,16 @@ function flat(svg) {
     else { const f = a('fill'), s = a('stroke'); if (f == 'none' && !s) continue; res.push([a('d'), f == 'none' ? 0 : f, s || 0, s ? +a('stroke-width') : 0, o, m.map(v => +v.toFixed(3))]); } }
   return res; }
 const rad = Math.PI / 180;
+const I = [1, 0, 0, 1, 0, 0].join(), slim = a => Array.isArray(a) ? a.map(q => q[5].join() == I ? (q[4] == 1 ? q.slice(0, 4) : q.slice(0, 5)) : q) : a;
 const look = C.map(d => { const c = {...O, ...d}, [lF, kF, lB, kB] = c.pose.slice(5), dep = (a, b) => Math.cos(a * rad) * 23 + Math.cos(b * rad) * 24;
   /* back and cover are drawn from the ground up; the game hangs everything from the hip */
   const hy = Math.max(dep(lF, kF), dep(lB, kB)) + 6 + (c.lift || 0), up = s => s ? at(0, hy, 0, s) : '', [h0, h1 = ''] = c.head.split(/<g class="f">.*?<\/g>/s), f = (c.head.match(/<g class="f">(.*?)<\/g>/s) || [])[1];
   const k = {id: c.id, name: c.name, pt: c.pt, en: c.en, set: c.set, bg: c.bg, tw: c.tw, skin: c.skin, top: c.sleeve == 'none' ? c.skin : c.top, body: c.top, leg: c.leg, shoe: c.shoe, hand: c.hand || c.skin,
     aw: c.aw, S: c.S, big: c.big, calf: c.calf, knee: c.knee, lift: c.lift && c.ghost ? c.lift : 0, long: c.long, roll: c.roll || c.sleeve == 'none' ? 1 : 0,
-    back: c.id == 'nando' ? 0 : flat(up(c.back)), cover: flat(up(c.cover)), hb: flat(c.hb), hip: flat(c.hip), chest: flat(c.chest), prop: flat(c.hf && at(0, 0, -(c.tilt || 0), c.hf)), prop2: flat(c.hbk), h0: flat(h0), face: flat(f), h1: flat(h1), front: c.id == 'zeca' ? flat(c.front) : 0};
+    back: c.id == 'nando' ? 0 : flat(up(c.back)), cover: flat(up(c.cover)), wing: flat(c.wing), foot: flat(c.foot), hb: flat(c.hb), hip: flat(c.hip), chest: flat(c.chest), prop: flat(c.hf && at(0, 0, -(c.tilt || 0), c.hf)), prop2: flat(c.hbk), h0: flat(h0), face: flat(f), h1: flat(h1), front: c.id == 'zeca' ? flat(c.front) : 0};
+  if (c.mood) k.mood = {atk: slim(flat(c.mood.atk)), hurt: slim(flat(c.mood.hurt))};
   for (const q in k) if (!k[q] && q != 'set' || Array.isArray(k[q]) && !k[q].length || q == 'S' && k[q] == 1) delete k[q];
   return k; });
-const I = [1, 0, 0, 1, 0, 0].join(), slim = a => Array.isArray(a) ? a.map(q => q[5].join() == I ? (q[4] == 1 ? q.slice(0, 4) : q.slice(0, 5)) : q) : a;
 for (const k of look) for (const q in k) k[q] = slim(k[q]);
 const mood = {atk: slim(flat(MOOD.atk)), hurt: slim(flat(MOOD.hurt))};
 const page = path.join(__dirname, '..', 'index.html'), html = fs.readFileSync(page, 'utf8'), re = /(\/\* LOOK:start[^\n]*\n)[\s\S]*?(\/\* LOOK:end \*\/)/;
