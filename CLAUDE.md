@@ -159,13 +159,26 @@ and won 82% on Hard.
 
 No image or sound files. Fighters are drawn from joint angles (`pose()`), and the
 game eases from one pose to the next, so a new animation is a line of numbers.
-The scenery is painted once into off-screen canvases. `SFX` synthesizes every
+The scenery is painted once into off-screen canvases, by day, and then darkened by `night()`,
+which also adds the lights: another hour is another colour there. `SFX` synthesizes every
 sound with the Web Audio API, and the context is created on a click because
 browsers refuse audio before one. The font comes from Google Fonts, with a
 fallback when offline.
 
 Anything new that moves on its own must stand still when `calm` is on (the device
 asks for reduced motion).
+
+## Screens
+
+`data-s` on the body says which of the two full screens shows: `menu` (choose the fighters)
+or `fight`. Pause, the end of the match and the keys are `<dialog>` panels on top. In the
+code the menu is the mode `demo`: nothing is fought or drawn there but the two fighters.
+
+- Near-black, beige, red for the first side and green for the second, slanted edges, Barlow
+  Condensed. No rounded corners, no bright backgrounds: the owner found that childish.
+- The stage fills the window. The view is always 960 units wide (720 on an upright phone),
+  because the width changes the balance: a taller window shows more sky, a wider one less.
+- Look at a change at 1280×720, 1024×768, 1920×1080, and 390×844 and 844×390 with touch.
 
 ## Input
 

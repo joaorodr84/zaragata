@@ -17,12 +17,12 @@ reused, and never renumbered.
 | ZAR-10 | Play in Portuguese or English | open | |
 | ZAR-15 | Put the game online at jogar.deficientezinho.pt/zaragata | in progress (needs the owner on Railway and Cloudflare) | |
 | ZAR-14 | Make the legends bosses to unlock | open | |
-| ZAR-19 | A less childish look for the game's screens | open | |
 
 ## Done
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
+| ZAR-19 | A less childish look for the game's screens | done | 2026-12-24 |
 | ZAR-21 | Wordmark files, a second browser icon and the logo on the page | done | 2026-12-24 |
 | ZAR-17 | Logo, wordmark and browser icon | done | 2026-12-24 |
 | ZAR-20 | Make a running jump carry forward | done | 2026-12-24 |

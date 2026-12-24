@@ -11,6 +11,11 @@ Open work is listed in [TODO.md](TODO.md).
 
 ### Added
 
+- **A new look.** The game fills the screen: first a dark screen to choose the fighters, a
+  red side and a green side, then the fight, now at night under strings of party lights.
+- The name of each special, with its translation, shows in the corner of whoever does it.
+- Panels for the pause, the end of the match, and the keys and moves.
+- What a blow takes from the life bar stays red for a moment.
 - A logo: an angular rooster with a red comb and a green beak, and the name in brush
   letters. It is at the top of the game, and it is the icon of the page in the browser and
   on a phone's home screen.

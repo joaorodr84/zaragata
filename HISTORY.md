@@ -113,4 +113,16 @@ colours of the Portuguese flag.*
 - At 16 pixels the beak vanished, so the browser icon is a separate, simpler drawing.
 - The logo sits on a dark panel at the top of the game, because the comb and the beak are
   lost on the blue of the page.
-- The game's own screens still have the old look (ZAR-19).
+
+## Era 6: Out goes the cartoon page
+
+*In plain words: the bright blue page with a game in the middle became two full screens, one
+to choose the fighters and one for the fight, at night.*
+
+- Four looks were drawn before touching the game: fight night, old poster, tile wall and
+  village party. The owner took the first for choosing and for the life bars, and the last
+  for the fight.
+- The terrace is still painted by day and then darkened, so the drawing was not redone.
+- The rules did not change: the same fights come out of the simulator before and after.
+- Full screen would have shown more of the street on wide windows, and that changes who
+  wins. The view kept its width; what changes with the window is how much sky there is.

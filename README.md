@@ -20,7 +20,7 @@ the style of Little Fighter, for one player against the computer or two on one k
 | Block | `L` or `H` | `H` | `P` or numpad `3` |
 
 `Esc` pauses and `Enter` starts or asks for a rematch. Those are only the first keys: under
-**Keys** on the page, every action of every player can be given any key, up to two each,
+**Keys and moves**, every action of every player can be given any key, up to two each,
 including a single key for each special. The choice is saved in the browser. Combinations
 the browser keeps for itself, such as `Ctrl+W`, can still close the tab, so take care when
 putting `Ctrl` next to movement keys.
@@ -49,7 +49,7 @@ and hard.
 
 ## Fighters
 
-Choose both under the arena. Each has two specials; stronger ones cost more energy.
+Choose both on the first screen. Each has two specials; stronger ones cost more energy.
 
 | Fighter | Who | Block, side, hit | Block, up, hit |
 | --- | --- | --- | --- |
