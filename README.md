@@ -1,5 +1,10 @@
 # Zaragata
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/zaragata-name-beige-transparent.svg">
+  <img src="brand/logo/zaragata-name-dark-transparent.svg" alt="Zaragata" width="480">
+</picture>
+
 Thirty-one fighters and plenty of crates. A Portuguese fighting game: a browser brawler in
 the style of Little Fighter, for one player against the computer or two on one keyboard.
 

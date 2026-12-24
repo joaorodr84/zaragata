@@ -98,3 +98,17 @@ before jumping, which is the natural thing to do.*
 - It changes a move everybody has, so all thirty-one were tuned again. Over 200 rounds a
   pair, Normal runs from 42.9% (Alma) to 56.7% (Kiran) and Hard from 42.9% to 58.8%. The
   worst pairing is 83%.
+
+## Era 5: A face for the game
+
+*In plain words: after four rounds of ideas, the game got its logo, a rooster in the
+colours of the Portuguese flag.*
+
+- The first round was turned down as childish and too complex. The next ones followed
+  Little Fighter and Street Fighter: few shapes, few colours, slanted brush letters.
+- The flag is only in the colours. Its shield, castles and halves were tried, and the
+  owner took the rooster from the last of them.
+- On light grounds a beige rooster needed an outline, which the owner did not like. A
+  near-black body solved it without one, and is closer to the real Barcelos rooster.
+- At 16 pixels the beak vanished, so the browser icon is a separate, simpler drawing.
+- The game's own screens still have the old look (ZAR-19).

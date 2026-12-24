@@ -16,18 +16,11 @@ At https://jogar.deficientezinho.pt/zaragata/. The server is ready in the reposi
 - Check the address, with and without the final slash, on a computer and a phone.
 - Afterwards: the address in [README.md](README.md), and the game on the website.
 
-## [P1] ZAR-17: Logo, wordmark and browser icon
-
-The owner turned down the first round (five icons, five wordmarks): too childish and too
-complex. The second round is simple and flat, after looking at Little Fighter and Street
-Fighter. No icon may be a letter Z alone: it has been a war symbol since 2022.
-**Left:** the owner's choice, then light, dark and transparent versions, the browser icon,
-and the logo in the game.
-
 ## [P2] ZAR-19: A less childish look for the game's screens
 
 The owner finds the layout childish too. Title, selection screen, buttons, bars and fonts,
-following the logo chosen in ZAR-17. The fighters stay as they are for now: he likes them
+following the logo in `brand/`: near-black, beige and red, with a
+little green. The page title becomes the logo with the name (the beige transparent one). The fighters stay as they are for now: he likes them
 and wants to come back to them later.
 
 ## [P1] ZAR-2: Tune how the hits feel and the computer's levels

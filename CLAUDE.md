@@ -99,6 +99,19 @@ head, because the game changes it when they attack or are hurt; `mood` gives a f
 their own for that, and `wing` and `foot` replace the hand and the shoe (only Galo has them). In a pose, keep the front hand clear of
 the face.
 
+## Logo
+
+An angular rooster: beige or near-black body, red comb, green beak, with the name in brush
+letters. `node brand/build.js` writes every version to `brand/` and the browser icon into
+the `ICON` block of `index.html`; never edit those by hand. The PNGs are the SVGs rendered
+at twice their size.
+
+- Beige rooster on dark is the main one; the dark rooster is for light grounds. Never an
+  outline around it: the owner turned that down.
+- The transparent versions keep the full size and margin of the ones with a background.
+  Never crop them. Not on red, green or mid tones, where the comb or the beak is lost.
+- `favicon` is a drawing of its own, with a bigger beak and eye, for 48 pixels and under.
+
 ## The game loop
 
 The rules run in fixed steps of 1/60 s (`step()`), apart from drawing (`draw()`),
