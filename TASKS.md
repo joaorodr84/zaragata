@@ -3,7 +3,7 @@
 Every task carries an ID of the form `ZAR-<n>`. IDs are assigned once, never
 reused, and never renumbered.
 
-**Next ID to assign: `ZAR-15`**
+**Next ID to assign: `ZAR-16`**
 
 ## Open
 
@@ -15,6 +15,7 @@ reused, and never renumbered.
 | ZAR-6 | Fighters from the Deficientezinho world | open | |
 | ZAR-9 | Portuguese arenas | open | |
 | ZAR-10 | Play in Portuguese or English | open | |
+| ZAR-15 | Put the game online at jogar.deficientezinho.pt/zaragata | in progress (needs the owner on Railway and Cloudflare) | |
 | ZAR-14 | Make the legends bosses to unlock | open | |
 
 ## Done

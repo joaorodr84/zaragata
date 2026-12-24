@@ -4,6 +4,18 @@ The active backlog. Every item carries a `ZAR-<n>` ID registered in
 [TASKS.md](TASKS.md), and leaves this file in the commit that closes it.
 Priorities run from `[P1]` (do next) to `[P4]` (parked).
 
+## [P1] ZAR-15: Put the game online
+
+At https://jogar.deficientezinho.pt/zaragata/. The server is ready in the repository.
+**Left:**
+
+- The first release, which creates `main`.
+- Owner: a new service on Railway from this repository, branch `main`, with a generated
+  domain.
+- Owner: a `zaragata` line with that domain in the `GAMES` list of the `jogar` Worker.
+- Check the address, with and without the final slash, on a computer and a phone.
+- Afterwards: the address in [README.md](README.md), and the game on the website.
+
 ## [P1] ZAR-2: Tune how the hits feel and the computer's levels
 
 Only a person can judge this. Play each level and two players, and note: do the

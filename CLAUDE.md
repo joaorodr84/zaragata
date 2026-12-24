@@ -29,7 +29,22 @@ from a feature branch: commit, land on `develop`, delete the branch.
 `main` does not exist yet: it is created by the first release. A release is a
 fast-forward of `main` to `develop` and a push, and only happens when the owner
 asks for it ("release", "ship", "publish"). If `main` can't fast-forward, stop
-and ask.
+and ask. Railway deploys from `main`, so a release is what publishes.
+
+## Hosting
+
+The same way as Sem Travões and FlipStack. Address:
+https://jogar.deficientezinho.pt/zaragata/ (not live until ZAR-15 is done).
+
+- A Railway service, in the same project as the other games, runs `server.js`. It serves
+  only `index.html` and answers `/healthz`. It uses its generated `*.up.railway.app`
+  domain, never a custom one.
+- A Cloudflare Worker named `jogar` (in no repo, it serves all the games) forwards
+  `/zaragata/` to that service and takes the prefix off. A game is a line in its `GAMES`
+  list.
+- Links in the page must stay relative. A new file that the page loads must also be added
+  to `server.js`, or it answers 404 when hosted.
+- To check it: `PORT=4123 node server.js` and open `localhost:4123`.
 
 ## Hotfixes
 
@@ -57,7 +72,8 @@ wrong or missing, why this approach, what was rejected and how it was verified.
 
 ## Versions
 
-There is no `package.json` and no version number. Git history is the record.
+`package.json` is there only so that Railway knows how to start `server.js`: it has no
+dependencies and no version number. Git history is the record.
 
 ## Original characters only
 
