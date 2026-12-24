@@ -93,9 +93,17 @@ h1{font-size:clamp(24px,4vw,40px);text-align:center}
 #how dt{white-space:nowrap}#how dd{margin:0}
 kbd{display:inline-block;font:700 14px "Nunito Sans",sans-serif;background:var(--cream);color:var(--deep);border-radius:6px;padding:1px 7px;box-shadow:0 2px 0 #c9b48e;margin-right:2px}
 #how p{margin:10px 0 0;max-width:60ch}
+#keys table{width:100%;border-collapse:collapse;margin-top:10px}
+#keys caption{text-align:left;font-weight:900}
+#keys th{text-align:left;font-weight:400;padding:3px 8px 3px 0}
+#keys td{padding:3px 6px 3px 0;white-space:nowrap}
+#keys button{min-height:40px;border:0;border-radius:8px;font-weight:700}
+#keys .key{min-width:74px;background:var(--cream);color:var(--deep);box-shadow:0 2px 0 #c9b48e}
+#keys .wait{background:var(--sun)}
+#keys .no{min-width:30px;background:none;font-size:20px}
 </style>
 <section id="how">
- <div><h2>Controls</h2><dl id="keys"></dl></div>
+ <div><h2>Keys</h2><p>Choose a key, then press the one you want. Each action can have two.</p><div id="keys"></div><p><button class="ic" id="reset">Back to the first keys</button></p><p id="said" role="status"></p></div>
  <div><h2>Moves everybody has</h2><dl>
  <dt>Hit, hit, hit</dt><dd>Three-hit combo, the last one knocks down</dd>
  <dt>Double-tap ← or →</dt><dd>Run; hit while running for a dash strike</dd>
@@ -308,19 +316,57 @@ function match(mode){G.mode=mode;G.lv=1;G.heroes=[...set.who];G.wins=[0,0];G.use
 
 /* ---------- Input ---------- */
 const down={},press=[],touch={x:0,z:0,run:false};
-const K1={KeyA:'L',KeyD:'R',KeyW:'U',KeyS:'N',KeyF:'A',KeyG:'J',KeyH:'D'},SOLO={KeyJ:'A',KeyK:'J',KeyL:'D',ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'N'},
- K2={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'N',KeyI:'A',KeyO:'J',KeyP:'D',Numpad1:'A',Numpad2:'J',Numpad3:'D'};
-const bind=code=>G.mode=='2p'?(K1[code]?[0,K1[code]]:K2[code]?[1,K2[code]]:null):(K1[code]||SOLO[code])?[0,K1[code]||SOLO[code]]:null;
+/* Every key can be changed, so people can play with what their hands or their assistive
+   device can reach. Each action holds up to two keys. `solo` is against the computer,
+   `p1` and `p2` share the keyboard, `all` works in every mode. The one-button specials
+   have no key until somebody gives them one. */
+const ACT={L:'Left',R:'Right',U:'Up',N:'Down',A:'Hit',J:'Jump',D:'Block',s1:'First special',s2:'Second special',pause:'Pause',start:'Start or rematch'};
+const keyset=s=>Object.fromEntries('L R U N A J D s1 s2'.split(' ').map((a,i)=>{const k=(s.split(' ')[i]||'').split(',');return[a,[k[0]||'',k[1]||'']]}));
+const defaults=()=>({
+ solo:keyset('KeyA,ArrowLeft KeyD,ArrowRight KeyW,ArrowUp KeyS,ArrowDown KeyJ,KeyF KeyK,KeyG KeyL,KeyH'),
+ p1:keyset('KeyA KeyD KeyW KeyS KeyF KeyG KeyH'),
+ p2:keyset('ArrowLeft ArrowRight ArrowUp ArrowDown KeyI,Numpad1 KeyO,Numpad2 KeyP,Numpad3'),
+ all:{pause:['Escape',''],start:['Enter','']}});
+let keys=defaults();
+/* what is printed on the key, learnt when it is chosen: positions differ between layouts */
+let names={};
+try{const o=JSON.parse(localStorage.getItem('zaragata')||'{}');names=o.names||{};
+ for(const s in keys)for(const a in keys[s]){const v=o.keys?.[s]?.[a];if(Array.isArray(v))keys[s][a]=[0,1].map(i=>typeof v[i]=='string'?v[i]:'')}}catch(e){}
+const NAMED={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Escape:'Esc',ControlLeft:'Left Ctrl',ControlRight:'Right Ctrl',ShiftLeft:'Left Shift',ShiftRight:'Right Shift',AltLeft:'Left Alt',AltRight:'Right Alt',MetaLeft:'Left Meta',MetaRight:'Right Meta'};
+const keyName=c=>names[c]||NAMED[c]||c.replace(/^(Key|Digit)/,'').replace(/^Numpad/,'Num ').replace(/([a-z])([A-Z])/g,'$1 $2');
+/* some on-screen keyboards and switch devices send no position */
+const codeOf=e=>e.code||e.key;
+const bind=code=>{for(const[s,i]of G.mode=='2p'?[['p1',0],['p2',1]]:[['solo',0]])for(const a in keys[s])if(keys[s][a].includes(code))return[i,a];return null};
+const isKey=(a,code)=>keys.all[a].includes(code);
+/* A key does one thing at a time: giving it to an action takes it from any other that is
+   live at the same moment. Answers what lost it. */
+function assign(set_,act_,i,code){
+ const lost=[],live=set_=='all'?Object.keys(keys):set_=='solo'?['solo','all']:['p1','p2','all'];
+ if(code)for(const s of live)for(const a in keys[s])keys[s][a].forEach((c,j)=>{if(c==code&&!(s==set_&&a==act_&&j==i)){keys[s][a][j]='';if(s!=set_||a!=act_)lost.push((s=='p1'?'Player 1 ':s=='p2'?'Player 2 ':'')+ACT[a])}});
+ keys[set_][act_][i]=code;return lost}
+/* the slot waiting for a key */
+let cap=null;
+/* Ctrl, Alt and Meta combinations belong to the browser, unless that modifier is one of the
+   game's own keys. AltGr arrives as Ctrl and Alt together. */
+const shortcut=e=>{const used=m=>!!(bind(m+'Left')||bind(m+'Right')||isKey('pause',m+'Left')||isKey('pause',m+'Right'));
+ if(e.code=='AltRight'||e.getModifierState?.('AltGraph'))return false;
+ return(e.ctrlKey&&!used('Control'))||(e.metaKey&&!used('Meta'))||(e.altKey&&!used('Alt'))};
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(G.mode=='demo'||G.phase=='match'){if(e.code=='Enter'&&e.target.tagName!='BUTTON'){start();e.preventDefault()}return}
- if(e.code=='Escape'){pause();return}
- const b=bind(e.code);if(!b||paused)return;e.preventDefault();
- if(!e.repeat){down[b[0]+b[1]+e.code]=1;press.push(b)}});
-addEventListener('keyup',e=>{for(const k in down)if(k.slice(2)==e.code)delete down[k]});
+ const code=codeOf(e);
+ /* any key can be chosen, Esc and Tab included; the last one down wins, so AltGr is not read as Ctrl */
+ if(cap){e.preventDefault();if(!e.repeat){cap.code=code;cap.key=e.key}return}
+ if(shortcut(e))return;
+ if(G.mode=='demo'||G.phase=='match'){if(isKey('start',code)&&!(e.target.tagName=='BUTTON'&&(e.key=='Enter'||e.key==' '))){start();e.preventDefault()}return}
+ if(isKey('pause',code)){e.preventDefault();if(!e.repeat)pause();return}
+ const b=bind(code);if(!b||paused)return;e.preventDefault();
+ if(!e.repeat){down[code]=b;press.push(b)}});
+addEventListener('keyup',e=>{const code=codeOf(e);
+ if(cap){e.preventDefault();if(cap.code)chosen();return}
+ /* a key let go must not also press whatever button has the focus, or open a browser menu */
+ if(down[code])e.preventDefault();delete down[code]});
 const clear=()=>{for(const k in down)delete down[k];touch.x=touch.z=0;touch.run=false};
 addEventListener('blur',()=>{clear();if(G.mode!='demo'&&G.phase!='match')pause(true)});
-const held=(i,b)=>{for(const k in down)if(k[0]==i&&k[1]==b)return true;return false};
+const held=(i,b)=>Object.values(down).some(v=>v[0]==i&&v[1]==b);
 function human(i,f){
  const p={};for(const e of press)if(e[0]==i)p[e[1]]=1;
  const k={x:held(i,'R')-held(i,'L'),z:held(i,'N')-held(i,'U'),D:held(i,'D'),pA:p.A,pJ:p.J,pD:p.D,run:false};
@@ -754,7 +800,7 @@ function draw(){
  else if(G.mode=='demo')text(g,'Press Fight to start',m,86,VW<900?38:44,'#fff3dc');
  else if(G.phase=='intro')text(g,G.t<48?'Round '+G.round:'Fight!',m,220,big,G.t<48?'#fff3dc':'#ffc64a');
  else if(G.phase=='ko'&&G.t>14)text(g,G.win<0?'Draw':G.t<70?'K.O.':G.f[G.win].H.name+' takes round '+G.round,m,200,G.t<70?big*1.4:big*.62,'#ffc64a');
- else if(G.phase=='match'){text(g,G.f[G.win].H.name+' wins!',m,200,big,'#ffc64a');text(g,'Press Enter or Rematch',m,246,28,'#fff3dc')}}
+ else if(G.phase=='match'){text(g,G.f[G.win].H.name+' wins!',m,200,big,'#ffc64a');text(g,keys.all.start.some(c=>c)?`Press ${keyName(keys.all.start.find(c=>c))} or Rematch`:'Press Rematch',m,246,28,'#fff3dc')}}
 
 /* ---------- Page ---------- */
 const mug=(cv2,h,z,flip)=>{const g=cv2.getContext('2d'),n=cv2.width;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,n,n);g.translate(n*(flip?.47:.53),n*.63);g.scale(flip?-z:z,z);headOf(g,LOOK[h],0)};
@@ -777,9 +823,30 @@ function ui(){
  [0,1].forEach(i=>{const b=$('slot').children[i];b.textContent=`${who[i]}: ${LOOK[set.who[i]].name}`;b.setAttribute('aria-pressed',i==slot)});
  for(const b of mugs){const h=+b.dataset.h,p=[0,1].filter(i=>set.who[i]==h);b.className=p.map(i=>'p'+i).join(' ');b.setAttribute('aria-pressed',set.who[slot]==h);b.setAttribute('aria-label',LOOK[h].name+', '+LOOK[h].en+(p.length?', chosen for '+p.map(i=>who[i]).join(' and '):''))}
  $('kits').innerHTML=kit(set.who[0],who[0])+(set.who[0]==set.who[1]?'':kit(set.who[1],who[1]));
- $('keys').innerHTML=set.mode=='cpu'?`<dt>${kb('W A S D')}</dt><dd>Move, or use the arrow keys</dd><dt>${kb('J')} or ${kb('F')}</dt><dd>Hit</dd><dt>${kb('K')} or ${kb('G')}</dt><dd>Jump</dd><dt>${kb('L')} or ${kb('H')}</dt><dd>Block</dd><dt>${kb('Esc')}</dt><dd>Pause</dd>`
- :`<dt><b>Player 1</b></dt><dd>${kb('W A S D')} move</dd><dt></dt><dd>${kb('F')} hit ${kb('G')} jump ${kb('H')} block</dd><dt><b>Player 2</b></dt><dd>${kb('↑ ← ↓ →')} move</dd><dt></dt><dd>${kb('I')} hit ${kb('O')} jump ${kb('P')} block<br>or ${kb('1')} ${kb('2')} ${kb('3')} on the number pad</dd><dt>${kb('Esc')}</dt><dd>Pause</dd>`;
- try{localStorage.setItem('zaragata',JSON.stringify({mode:set.mode,lvl:set.lvl,ids:set.who.map(h=>LOOK[h].id)}))}catch(e){}}
+ drawKeys();
+ try{localStorage.setItem('zaragata',JSON.stringify({mode:set.mode,lvl:set.lvl,ids:set.who.map(h=>LOOK[h].id),keys,names}))}catch(e){}}
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function drawKeys(){
+ const at=document.activeElement?.dataset.slot;
+ const rows=(s,who)=>Object.keys(keys[s]).map(a=>`<tr><th scope="row">${ACT[a]}</th>${[0,1].map(i=>{const c=keys[s][a][i],id=`${s}.${a}.${i}`,wait=cap&&cap.id==id,what=`${who}${ACT[a]}, key ${i+1}`;
+  return`<td><button data-slot="${id}" class="key${wait?' wait':''}" aria-label="${what}: ${wait?'press a key':c?esc(keyName(c)):'none'}">${wait?'Press a key':c?esc(keyName(c)):'+'}</button>${c?`<button data-slot="${id}" data-clear class="no" aria-label="Remove ${what}">×</button>`:''}</td>`}).join('')}</tr>`).join('');
+ const table=(s,title,who='')=>`<table><caption>${title}</caption>${rows(s,who)}</table>`;
+ $('keys').innerHTML=(set.mode=='cpu'?table('solo','Against the computer'):table('p1','Player 1','Player 1 ')+table('p2','Player 2','Player 2 '))+table('all','In every mode');
+ if(at)$('keys').querySelector(`[data-slot="${at}"]`)?.focus({preventScroll:true})}
+function chosen(){
+ const[s,a,i]=cap.id.split('.'),{code,key}=cap;cap=null;
+ /* the number pad keeps its own name, or it would read the same as the digit row */
+ if(key&&key.length==1&&key.trim()&&!code.startsWith('Numpad'))names[code]=key.toUpperCase();
+ const lost=assign(s,a,+i,code);
+ $('said').textContent=`${keyName(code)} is now ${ACT[a]}.`+(lost.length?` It no longer does: ${lost.join(', ')}.`:'');ui()}
+$('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.slot,[s,a,i]=id.split('.');
+ if(b.hasAttribute('data-clear')){cap=null;assign(s,a,+i,'');$('said').textContent=`${ACT[a]}: key removed.`;ui();$('keys').querySelector(`[data-slot="${id}"]`)?.focus();return}
+ cap=cap&&cap.id==id?null:{id};$('said').textContent=cap?`Press the key for ${ACT[a]}.`:'';
+ if(G.mode!='demo'&&G.phase!='match')pause(true);else ui();
+ $('keys').querySelector(`[data-slot="${id}"]`).focus()};
+$('reset').onclick=()=>{cap=null;keys=defaults();names={};$('said').textContent='The first keys are back.';ui()};
+/* clicking anywhere else gives up on the key */
+addEventListener('pointerdown',e=>{if(cap&&!e.target.closest('#keys')){cap=null;$('said').textContent='';ui()}});
 function start(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}paused=false;clear();document.activeElement?.blur();match(set.mode);ui();$('hud').scrollIntoView({block:'start'})}
 function pause(on){paused=on===true?true:!paused;clear();press.length=0;ui()}
 const demo=()=>{paused=false;match('demo');ui()};
@@ -793,7 +860,7 @@ $('go').onclick=start;$('pause').onclick=e=>{e.target.blur();pause()};$('snd').o
 const pad=$('pad'),thumb=e=>{const r=pad.getBoundingClientRect(),x=e.clientX-r.x-70,y=e.clientY-r.y-70,d=Math.hypot(x,y),q=Math.min(1,48/(d||1));$('knob').style.transform=`translate(${x*q}px,${y*q}px)`;touch.x=Math.abs(x)>16?Math.sign(x):0;touch.z=Math.abs(y)>20?Math.sign(y):0;touch.run=Math.abs(x)>58};
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);thumb(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))thumb(e)};
 pad.onpointerup=pad.onpointercancel=()=>{touch.x=touch.z=0;touch.run=false;$('knob').style.transform=''};
-for(const b of $('btns').children){const n=b.dataset.b;b.onpointerdown=e=>{e.preventDefault();press.push([0,n]);if(n=='D')down['0Dtouch']=1};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{if(n=='D')delete down['0Dtouch']};b.oncontextmenu=e=>e.preventDefault()}
+for(const b of $('btns').children){const n=b.dataset.b;b.onpointerdown=e=>{e.preventDefault();press.push([0,n]);if(n=='D')down.touch=[0,'D']};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{if(n=='D')delete down.touch};b.oncontextmenu=e=>e.preventDefault()}
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;VW=innerWidth<=600?720:960;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)};
 const ro=new ResizeObserver(size);ro.observe(cv);
 match('demo');size();ui();

@@ -51,3 +51,17 @@ played more than 130,000 rounds to make sure nobody beats everybody.*
   of their own move.
 - Not yet checked: how it feels to play, the sound, and the touch controls on a
   real device.
+
+## Era 3: Keys that anybody can change
+
+*In plain words: every key in the game can now be chosen, for people who cannot
+reach the old ones or who play with an assistive device.*
+
+- The list of controls on the page is where keys are set: two for every action of each
+  player, plus pause and start or rematch.
+- The two specials can have a key of their own, unset by default, so block, direction,
+  hit is no longer the only way on a keyboard.
+- No key is kept back to cancel, so that Esc and Tab can be chosen too: clicking
+  elsewhere gives up, and a button removes a key.
+- Checked in headless Chrome with dispatched key events. Not yet tried on a physical
+  keyboard or with an assistive device.

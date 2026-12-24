@@ -7,6 +7,13 @@ now, not how it was built.
 
 Open work is listed in [TODO.md](TODO.md).
 
+## 2026-12-24
+
+### Added
+
+- Every key can be changed, for each player and for pause and rematch, with up to two keys
+  per action, and each special can have a key of its own. The choice is kept in the browser.
+
 ## 2026-12-23
 
 ### Added

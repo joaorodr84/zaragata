@@ -14,7 +14,13 @@ the style of Little Fighter, for one player against the computer or two on one k
 | Jump | `K` or `G` | `G` | `O` or numpad `2` |
 | Block | `L` or `H` | `H` | `P` or numpad `3` |
 
-`Esc` pauses. On a touch screen, a stick and buttons appear when playing the
+`Esc` pauses and `Enter` starts or asks for a rematch. Those are only the first keys: under
+**Keys** on the page, every action of every player can be given any key, up to two each,
+including a single key for each special. The choice is saved in the browser. Combinations
+the browser keeps for itself, such as `Ctrl+W`, can still close the tab, so take care when
+putting `Ctrl` next to movement keys.
+
+On a touch screen, a stick and buttons appear when playing the
 computer; push the stick to its edge to run.
 
 ## Moves

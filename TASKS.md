@@ -3,7 +3,7 @@
 Every task carries an ID of the form `ZAR-<n>`. IDs are assigned once, never
 reused, and never renumbered.
 
-**Next ID to assign: `ZAR-16`**
+**Next ID to assign: `ZAR-17`**
 
 ## Open
 
@@ -22,6 +22,7 @@ reused, and never renumbered.
 
 | ID | Task | Status | Date |
 | --- | --- | --- | --- |
+| ZAR-16 | Let every key be changed, for accessibility | done | 2026-12-24 |
 | ZAR-13 | Simulate all the fights and even out the thirty fighters | done | 2026-12-23 |
 | ZAR-12 | Put the other twenty-eight fighters in the game | done | 2026-12-23 |
 | ZAR-8 | Dora and Vasco, the first Portuguese fighters | done | 2026-12-23 |
