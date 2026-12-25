@@ -126,3 +126,13 @@ to choose the fighters and one for the fight, at night.*
 - The rules did not change: the same fights come out of the simulator before and after.
 - Full screen would have shown more of the street on wide windows, and that changes who
   wins. The view kept its width; what changes with the window is how much sky there is.
+
+## Era 7: The same people, better drawn
+
+*In plain words: the fighters kept their round heads and big eyes, and got light, shadow, hands
+and shoes.*
+
+- Three other styles were drawn first: sharper faces, taller bodies, and shapes without
+  outlines. The owner preferred the one the game already had, and asked for better quality.
+- So nothing about who they are changed. The light is worked out from the shapes, so every
+  outfit got it without being redrawn.

@@ -99,6 +99,13 @@ head, because the game changes it when they attack or are hurt; `mood` gives a f
 their own for that, and `wing` and `foot` replace the hand and the shoe (only Galo has them). In a pose, keep the front hand clear of
 the face.
 
+The owner likes this style: round heads, big eyes, short bodies, thick lines. Improve the
+drawing, never the proportions; he turned down sharper faces, taller bodies and shapes without
+outlines. Light comes by itself: every shape with an `INK` outline gets a shadow behind and a
+lit edge in front, so do not paint them into a design. `light()` in the designs and `lit()` in
+the game must do the same, and so must the two versions of `limb`. The game paints each piece
+once and stamps it (`stamp()`); new pieces of a fighter must go through `piece()`.
+
 ## Logo
 
 An angular rooster: beige or near-black body, red comb, green beak, with the name in brush

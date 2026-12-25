@@ -2,7 +2,7 @@
    every fighter into the LOOK block of index.html.
    Run: node designs/build.js */
 'use strict';
-const fs = require('fs'), path = require('path'), {C, O, MOOD, figure, at, INK, SETS} = require('./characters.js');
+const fs = require('fs'), path = require('path'), {C, O, MOOD, figure, at, fist, boot, shaft, sole, INK, SETS} = require('./characters.js');
 const out = path.join(__dirname, 'svg'), esc = s => s.replace(/&/g, '&amp;');
 fs.mkdirSync(out, {recursive: true});
 const VB = [-110, -194, 220, 212];
@@ -37,9 +37,9 @@ const I = [1, 0, 0, 1, 0, 0].join(), slim = a => Array.isArray(a) ? a.map(q => q
 const look = C.map(d => { const c = {...O, ...d}, [lF, kF, lB, kB] = c.pose.slice(5), dep = (a, b) => Math.cos(a * rad) * 23 + Math.cos(b * rad) * 24;
   /* back and cover are drawn from the ground up; the game hangs everything from the hip */
   const hy = Math.max(dep(lF, kF), dep(lB, kB)) + 6 + (c.lift || 0), up = s => s ? at(0, hy, 0, s) : '', [h0, h1 = ''] = c.head.split(/<g class="f">.*?<\/g>/s), f = (c.head.match(/<g class="f">(.*?)<\/g>/s) || [])[1];
-  const k = {id: c.id, name: c.name, pt: c.pt, en: c.en, set: c.set, bg: c.bg, tw: c.tw, skin: c.skin, top: c.sleeve == 'none' ? c.skin : c.top, body: c.top, leg: c.leg, shoe: c.shoe, hand: c.hand || c.skin,
+  const k = {id: c.id, name: c.name, pt: c.pt, en: c.en, set: c.set, bg: c.bg, tw: c.tw, skin: c.skin, top: c.sleeve == 'none' ? c.skin : c.top, body: c.top, leg: c.leg, 
     aw: c.aw, S: c.S, big: c.big, calf: c.calf, knee: c.knee, lift: c.lift && c.ghost ? c.lift : 0, long: c.long, roll: c.roll || c.sleeve == 'none' ? 1 : 0,
-    back: c.id == 'nando' ? 0 : flat(up(c.back)), cover: flat(up(c.cover)), wing: flat(c.wing), foot: flat(c.foot), hb: flat(c.hb), hip: flat(c.hip), chest: flat(c.chest), prop: flat(c.hf && at(0, 0, -(c.tilt || 0), c.hf)), prop2: flat(c.hbk), h0: flat(h0), face: flat(f), h1: flat(h1), front: c.id == 'zeca' ? flat(c.front) : 0};
+    back: c.id == 'nando' ? 0 : flat(up(c.back)), cover: flat(up(c.cover)), wing: flat(c.wing), foot: flat(c.foot || (c.shoe == c.skin ? sole : boot)(c.shoe)), claw: c.foot ? 1 : 0, shaft: c.big && c.shoe != c.skin ? flat(shaft(c.shoe)) : 0, fist: c.wing ? 0 : flat(fist(c.hand || c.skin)), hb: flat(c.hb), hip: flat(c.hip), chest: flat(c.chest), prop: flat(c.hf && at(0, 0, -(c.tilt || 0), c.hf)), prop2: flat(c.hbk), h0: flat(h0), face: flat(f), h1: flat(h1), front: c.id == 'zeca' ? flat(c.front) : 0};
   if (c.mood) k.mood = {atk: slim(flat(c.mood.atk)), hurt: slim(flat(c.mood.hurt))};
   for (const q in k) if (!k[q] && q != 'set' || Array.isArray(k[q]) && !k[q].length || q == 'S' && k[q] == 1) delete k[q];
   return k; });

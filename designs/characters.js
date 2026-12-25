@@ -15,26 +15,27 @@ const el = (x, y, a, b) => `M${x - a},${y}a${a},${b} 0 1,0 ${2 * a},0a${a},${b} 
 const rc = (x, y, w, h) => `M${x},${y}h${w}v${h}h${-w}Z`;
 const dots = (a, r, c) => a.map(([x, y]) => n(ci(x, y, r), c)).join('');
 const lines = (a, c, w) => a.map(d => l(d, c, w)).join('');
-const pole = (up, dn, w, c) => l(`M0,${dn}V${-up}`, INK, w + 5) + l(`M0,${dn}V${-up}`, c, w);
+const pole = (up, dn, w, c) => l(`M0,${dn}V${-up}`, INK, w + 5) + l(`M0,${dn}V${-up}`, c, w) + `<path d="M${w * .22},${dn - 1}V${1 - up}" fill="none" stroke="#fff1d0" stroke-width="${(w * .28).toFixed(1)}" stroke-linecap="round" opacity=".4"/>`;
 
 /* ---------- Faces: eyes sit at x 3 and 13 ---------- */
+const eye = (x, y, a, b, f, r) => n(el(x, y, a + .5, b + .5), INK, .75) + n(el(x, y, a, b), '#fff') + n(ci(x + f, y + .7, r), INK) + n(ci(x + f + .9, y - .5, r * .36), '#fff');
 const EYE = {
-  open: n(el(3, 1, 4, 5) + el(13, 1, 3.4, 5), '#fff') + n(ci(4.5, 1.6, 2.6) + ci(14, 1.6, 2.4), INK),
-  soft: n(el(3, 1, 3, 4.4) + el(13, 1, 2.6, 4.4), INK) + n(ci(4, -.6, 1.2) + ci(14, -.6, 1.1), '#fff'),
-  half: n(el(3, 2, 4, 4) + el(13, 2, 3.4, 4), '#fff') + n(ci(4.5, 2.6, 2.4) + ci(14, 2.6, 2.2), INK) + l('M-2,-.6H8M9,-.6H17', INK, 2.8),
+  open: eye(3, 1, 4.2, 5.2, 1.4, 2.8) + eye(13, 1, 3.5, 5.2, 1, 2.6),
+  soft: n(el(3, 1, 3.2, 4.6) + el(13, 1, 2.8, 4.6), INK) + n(ci(4.1, -.8, 1.3) + ci(14, -.8, 1.2), '#fff') + n(ci(2.2, 3, .8) + ci(12.3, 3, .7), '#fff', .55),
+  half: n('M-1.2,1H7.2Q7,5.600 3,5.600Q-1,5.600 -1.200,1ZM9.700,1H16.700Q16.600,5.600 13.200,5.600Q9.800,5.600 9.700,1Z', '#fff') + n('M1.700,1H7Q6.800,4.700 4.400,4.700Q1.800,4.600 1.700,1ZM11.700,1H16.500Q16.300,4.700 14.100,4.700Q11.800,4.600 11.700,1Z', INK) + n(ci(5.4, 2.3, .9) + ci(15, 2.3, .8), '#fff') + l('M-2,.6H7.800M9,.6H17', INK, 2.6),
   shut: l('M-1,2Q3,5 7,2M10,2Q13,5 17,2'),
   happy: l('M-1,3Q3,-3 7,3M10,3Q13,-3 17,3'),
   none: ''};
 const BROW = {cross: l('M-3,-7L7,-4.5M10,-4.5L17,-7'), up: l('M-2,-8Q3,-11 7,-8M10,-8Q14,-11 17,-8'), flat: l('M-3,-6.5H7M10,-6.5H17'), sad: l('M-2,-5L6,-8M11,-8L17,-5'), none: ''};
-const MOUTH = {smile: l('M4,10Q9,14.5 14,9'), grin: p('M3,8.5H15Q14,15 9,15Q4,15 3,8.5Z', '#fff', 2), grim: l('M5,12Q9,9.5 14,11.5'), open: p(el(9, 11.5, 4, 3.4), '#7a2230', 2), small: l('M7,11.5H12'), smirk: l('M5,11.5Q11,13 15,8.5'), none: ''};
+const MOUTH = {smile: l('M4,10Q9,14.5 14,9'), grin: p('M3,8.5H15Q14,15.5 9,15.5Q4,15.5 3,8.5Z', '#7a2230', 2) + n('M4,9.2H14.200Q14,11.800 9,12Q4.300,11.800 4,9.2Z', '#fff') + n(el(9.2, 14, 2.6, 1), '#e0606a'), grim: l('M5,12Q9,9.5 14,11.5'), open: p('M4.500,9.500Q9,7 14,9.200Q14.500,16.500 9.300,16.500Q4.200,16 4.500,9.500Z', '#7a2230', 2) + n('M5.500,9.700Q9,8 13.100,9.500L12.900,11Q9,10.300 5.700,11.200Z', '#fff') + n(el(9.4, 14.7, 2.6, 1.1), '#e0606a'), small: l('M7,11.5H12'), smirk: l('M5,11.5Q11,13 15,8.5'), none: ''};
 /* Marked, so that build.js can cut the face out and the game can change it */
 const face = (e = 'open', b = 'flat', m = 'smile', x = '') => `<g class="f">${EYE[e] + BROW[b] + MOUTH[m] + x}</g>`;
 const wattle = p('M8,12Q3,24 9,26Q14,24 13,14Q19,25 21,18Q20,12 15,9Z', '#d9262e', 2.2);
 const BEAK = {shut: wattle + p('M9,4Q22,0 36,9Q24,13 10,13Z', '#f0b429', 2.4) + l('M12,9.5Q22,10 32,9'), open: p('M10,6L30,8L22,20L10,16Z', '#7a2230', 2) + wattle + p('M9,3Q24,-8 38,-3Q26,3 12,10Z', '#f0b429', 2.4) + p('M10,14Q20,14 30,21Q18,24 9,18Z', '#f0b429', 2.4)};
-const lash = l('M-1,-2L-4,-4M17,-2L19,-4', INK, 2), blush = n(ci(0, 8.5, 3) + ci(16, 7.5, 2.4), '#e8452c', .28);
+const lash = l('M-1,-2L-4,-4M17,-2L19,-4', INK, 2), blush = n(ci(0, 8.5, 3) + ci(14, 8.5, 2.2), '#e8452c', .28);
 const stache = (c, w = 1) => p(`M${9 - 9 * w},9Q4,4.5 9,7Q14,4.5 ${9 + 8 * w},8.5Q13,11.5 9,9.6Q4,12 ${9 - 9 * w},9Z`, c, 2);
 const beard = (c, len = 24) => p(`M-13,2Q-14,${len * .8} 4,${len}Q18,${len - 2} 18,5Q14,9 9,7Q2,6 -4,8Q-9,6 -13,2Z`, c);
-const skull = c => p(ci(0, 0, 18), c) + n('M14.9,10.2A18,18 0 0,1 -14,11.3Q-2,9 14.9,10.2Z', INK, .14);
+const skull = (c, bare) => p(ci(0, 0, 18), c) + (bare ? '' : p('M-7,-1Q-12,-4 -13,1.500Q-13,7 -8.500,7Q-6.500,6 -7,3', c, 1.8) + l('M-10.500,1.500Q-9.500,2.500 -10,4.500', INK, 1.2) + l('M8.300,5.800Q10.300,7.600 12,5.600', INK, 1.5));
 const kerch = (c, knot = true) => (knot ? p('M-17,8L-30,12L-24,18L-28,26L-14,16Z', c) : '') + p('M18,-5Q15,-24 -3,-23Q-24,-21 -21,4Q-20,14 -13,18Q-13,4 -7,-5Q6,-8 18,-5Z', c);
 const hair = {
   short: c => p('M18,-6Q16,-24 -3,-23Q-23,-21 -20,5L-14,6Q-13,-2 -9,-5Q4,-6 10,-11Q14,-7 18,-6Z', c),
@@ -123,7 +124,7 @@ const C = [
  chest: p('M-13,-33Q0,-42 14,-33L16,-26L10,-29L6,-25L1,-29L-4,-25L-8,-29L-15,-26Z', '#ffc93c', 2.2) + n('M3,-6Q-10,-13 -7,-21Q-3,-26 3,-20Q9,-26 12,-21Q14,-13 3,-6Z', '#d9262e') + dots([[3, -14], [-3, -19], [8, -19]], 1.5, '#fff'),
  wing: p('M-7,-5Q0,-10 7,-4Q11,16 5,38Q-1,36 -2,30Q-6,34 -11,31Q-10,25 -11,22Q-16,23 -19,18Q-13,8 -7,-5Z', '#37303f') + l('M3,4Q5,16 3,28M-3,6Q-3,16 -6,24', '#ffc93c', 2.4) + dots([[-7, 9], [-12, 16]], 1.6, '#fff'),
  foot: p('M-3,-5L4,-5L7,-1L18,2L17,6H-2L-13,1L-12,-3L-4,-1Z', '#f0b429', 2.2),
- head: p('M-15,-9Q-27,-18 -20,-31Q-13,-30 -10,-24Q-13,-40 -2,-44Q5,-39 4,-29Q9,-41 19,-37Q22,-27 15,-15Z', '#d9262e') + skull('#37303f') + dots([[-11, -3], [-10, 5], [-5, 11]], 1.8, '#ffc93c') + `<g class="f">${EYE.open + l('M-3,-7L7,-4.5M10,-4.5L17,-7', '#ffc93c', 3) + BEAK.shut}</g>`,
+ head: p('M-15,-9Q-27,-18 -20,-31Q-13,-30 -10,-24Q-13,-40 -2,-44Q5,-39 4,-29Q9,-41 19,-37Q22,-27 15,-15Z', '#d9262e') + skull('#37303f', 1) + dots([[-11, -3], [-10, 5], [-5, 11]], 1.8, '#ffc93c') + `<g class="f">${EYE.open + l('M-3,-7L7,-4.5M10,-4.5L17,-7', '#ffc93c', 3) + BEAK.shut}</g>`,
  mood: {atk: EYE.open + l('M-3,-7L7,-4.5M10,-4.5L17,-7', '#ffc93c', 3) + BEAK.open, hurt: l('M0,-2L6,4M6,-2L0,4M10,-2L16,4M16,-2L10,4', '#fff', 2.6) + BEAK.open}},
 /* Who arrived */
 {id: 'iara', set: 1, name: 'Iara', pt: 'Mestra de capoeira', en: 'Capoeira teacher, Brazil', moves: ['Meia-Lua', 'Ginga'], bg: '#f7c93c', pose: [-34, 30, 60, -60, -90, 104, 96, -8, -14], skin: '#8a5434', top: '#1f8f5a', sleeve: 'none', leg: '#fffaf0', shoe: '#8a5434',
@@ -179,7 +180,7 @@ const C = [
  head: p('M-4,-22Q-30,-18 -28,10Q-30,28 -20,36Q-8,30 -10,14Z', '#4a3220') + skull('#b98a4e') + beard('#4a3220', 23) + face('open', 'cross', 'none', l('M6,12H12', '#e8c48a', 2.4)) + hair.short('#4a3220') + l('M-19,-7Q0,-15 17,-9', '#e0b45a', 4.500),
  hf: at(0, 0, 58, pole(58, 48, 5, '#6b4526') + p('M-7,-56L0,-80L7,-56L0,-50Z', '#e0b45a')), hbk: at(8, 0, 0, p(ci(0, 0, 21), '#8a5a34') + l(ci(0, 0, 14), '#e0b45a', 3) + p(ci(0, 0, 6), '#e0b45a'))},
 {id: 'nando', tilt: -8, dx: 12, set: 3, name: 'Nando Pessoas', pt: 'Poeta', en: 'Poet', moves: ['Outros Eus', 'Desassossego'], bg: '#b7a7c9', pose: [2, 44, 74, -24, 6, 12, 2, -12, -12], skin: '#c29a5e', top: '#4f4a52', leg: '#3a3640', shoe: '#2b2630', tw: .95,
- back: [[-46, .5], [-28, .75]].map(([x, o]) => `<g opacity="${o * .55}">${n(`M${x - 13},0L${x - 15},-60Q${x - 14},-84 ${x},-86Q${x + 14},-84 ${x + 15},-60L${x + 13},0Z` + ci(x + 2, -101, 17) + `M${x - 26},-108Q${x},-120 ${x + 30},-111Q${x + 8},-104 ${x - 26},-108ZM${x - 13},-110V-130H${x + 17}V-111Z`, '#5a4a70')}</g>`).join(''),
+ back: [[-46, .5], [-28, .75]].map(([x, o]) => `<g opacity="${o * .55}">${n(`M${x - 13},0L${x - 15},-60Q${x - 14},-84 ${x},-86Q${x + 14},-84 ${x + 15},-60L${x + 13},0Z`, '#5a4a70') + n(ci(x + 2, -101, 17), '#5a4a70') + n(`M${x - 26},-108Q${x},-120 ${x + 30},-111Q${x + 8},-104 ${x - 26},-108Z`, '#5a4a70') + n(`M${x - 13},-110V-130H${x + 17}V-111Z`, '#5a4a70')}</g>`).join(''),
  hip: p('M-14,-12H14L20,30Q4,35 -20,30Z', '#4f4a52') + l('M3,-10L4,32', INK, 2.2), chest: p('M-5,-37H9L4,-14Z', '#fff', 1.8) + p('M2,-33L-5,-37V-29ZM2,-33L9,-37V-29Z', '#2b2630', 1.6),
  head: skull('#c29a5e') + face('soft', 'sad', 'none') + p('M4,9.500Q9,6 14,9.500Q9,11.500 4,9.500Z', '#3a2a20', 1.6) + l(ci(3, 1, 6) + ci(14, 1, 5.200), INK, 2.2) + l('M-3,0L-15,-3', INK, 2.2) + p('M-14,2L-13,-8L-7,-8L-9,1Z', '#3a2a20', 2) + p('M-15,-11L-13,-32Q0,-27 15,-32L16,-12Z', '#2b2630') + p('M-28,-9Q0,-20 31,-11Q8,-6 -28,-9Z', '#2b2630') + l('M-14,-14Q0,-18 16,-15', '#6b5f7a', 4),
  hf: at(0, 0, -8, pole(8, 52, 3.400, '#2b2630') + p('M-5,2Q0,-2 5,2L2,46H-2Z', '#2b2630') + l('M0,-6Q0,-18 9,-15', INK, 6) + l('M0,-6Q0,-18 9,-15', '#c98b4a', 2.4)), hbk: at(-2, 12, 0, l('M-5,-4Q0,-12 5,-4', INK, 4) + p(rc(-17, -3, 34, 23), '#8a5632') + l('M-17,7H17', '#5f3a20', 2) + n(rc(-3, 4, 6, 6), '#ffc93c') + p('M-10,-3L-6,-14L4,-11L3,-3Z', '#fff', 1.8))},
@@ -216,24 +217,63 @@ const C = [
 /* Faces the game changes to, in place of the marked one */
 const MOOD = {atk: face('open', 'cross', 'open'), hurt: l('M0,-2L6,4M6,-2L0,4M10,-2L16,4M16,-2L10,4', INK, 2.6) + MOUTH.open};
 
+/* ---------- Light: every outlined shape gets a shadow behind and below and a lit edge in front and above ----------
+   The game does the same in light(). `span` measures a path, `shift` moves it. */
+const ARGS = {M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, A: 7, Z: 0};
+function walk(d, dx = 0, dy = 0) {
+  let x = 0, y = 0, sx = 0, sy = 0, out = '', b = [1e9, 1e9, -1e9, -1e9];
+  const see = (u, v) => { b = [Math.min(b[0], u), Math.min(b[1], v), Math.max(b[2], u), Math.max(b[3], v)]; };
+  for (const [, c, r] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+    const C = c.toUpperCase(), rel = c != C, v = (r.match(/-?\d*\.?\d+/g) || []).map(Number), k = ARGS[C];
+    if (!k) { out += c; x = sx; y = sy; continue; }
+    for (let i = 0; i < v.length; i += k) { const a = v.slice(i, i + k), ox = rel ? x : 0, oy = rel ? y : 0, mx = rel ? 0 : dx, my = rel ? 0 : dy;
+      if (C == 'H') { x = ox + a[0]; a[0] += mx; } else if (C == 'V') { y = oy + a[0]; a[0] += my; }
+      else if (C == 'A') { const px = x, py = y; x = ox + a[5]; y = oy + a[6]; see((px + x) / 2 - a[0], (py + y) / 2 - a[1]); see((px + x) / 2 + a[0], (py + y) / 2 + a[1]); a[5] += mx; a[6] += my; }
+      else { for (let j = 0; j < k; j += 2) { see(ox + a[j], oy + a[j + 1]); if (j == k - 2) { x = ox + a[j]; y = oy + a[j + 1]; } a[j] += mx; a[j + 1] += my; } if (C == 'M' && !i) { sx = x; sy = y; } }
+      see(x, y); out += c + a.map(q => +q.toFixed(2)).join(','); } }
+  return {b, d: out}; }
+const depth = d => { const {b} = walk(d), m = Math.min(b[2] - b[0], b[3] - b[1]); return m < 6 ? 0 : Math.min(5, m * .15); };
+const SKY = '#fff1d0', BIG = 'M-400,-400H400V400H-400Z';
+let clips = 0;
+const light = svg => svg.split(/(<g class="f">.*?<\/g>)/s).map((q, i) => i % 2 ? q : q.replace(/<path d="([^"]*)" fill="(#[^"]*)" stroke="([^"]*)" stroke-width="([^"]*)"[^>]*\/>/g, (all, d, f, s, w) => {
+  const z = depth(d); if (!z || s != INK) return all;
+  const id = 'c' + (++clips);
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${f}"/><g clip-path="url(#${id})"><path d="${BIG + walk(d, z, -z * .8).d}" fill="${INK}" fill-rule="evenodd" opacity=".24"/><path d="${BIG + walk(d, -z * .55 - w / 2, z * .5 + w / 2).d}" fill="${SKY}" fill-rule="evenodd" opacity=".3"/></g><path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`; })).join('');
+
+/* ---------- Hands and feet, hanging from the wrist and the ankle ---------- */
+const fist = c => p('M-5,-5.500Q0,-7.500 5,-5.500Q9,-2 8.500,3Q8,9 1,9.200Q-6.500,9.500 -7.800,3.500Q-8.500,-2 -5,-5.500Z', c, 2.4) + l('M-3.300,8.300L-3.600,4.500M.8,8.800L.6,4.800M4.700,7.800L4.500,4.600', INK, 1.4) + p('M7.500,-3.500Q1.500,-3 -1,.2Q-1.500,3.200 1.500,3Q5,1.500 8.500,2', c, 1.7);
+const boot = c => p('M-6,-7Q0,-8.500 6,-7L6.800,-2Q15.500,-1.500 17,3.500V7H-7.500Q-8,-1 -6,-7Z', c, 2.4) + n('M-7.300,4.300H17L17,7H-7.500Z', INK, .55) + l('M7,-1.500Q8.500,.5 11.500,.8', INK, 1.3);
+/* The upper part of high boots */
+const shaft = c => p('M-8.500,-14.500Q0,-12.500 8.500,-14.500L7.500,0H-7.500Z', c, 2.4) + l('M-7.800,-10.500Q0,-8.500 7.800,-10.500', INK, 1.3);
+const sole = c => p('M-5,-6Q0,-7 5,-6Q6,-1 11,0Q16.500,1 16,4.500Q15.500,7 12,7H-5Q-8,6 -7,1Z', c, 2.4) + l('M11.500,6.200V3.800M14,5.800V3.600', INK, 1.2);
+
 /* ---------- One figure, as SVG standing on y = 0 ---------- */
 const go = (x, y, a, L) => [x + Math.sin(a * rad) * L, y + Math.cos(a * rad) * L];
-const limb = (a, w, c) => { const d = 'M' + a.map(q => q.map(v => v.toFixed(1)).join(',')).join('L'); return l(d, INK, w + 5) + l(d, c, w); };
+/* A limb is a row of joints [x, y, half width]; the lit part is the same shape, smaller and moved to the light */
+const bone = (a, b, m = 1, k = 0) => {
+  const [x, y, r] = [a[0] + k * a[2] * .6, a[1] - k * a[2] * .8, a[2] * m], [X, Y, R] = [b[0] + k * b[2] * .6, b[1] - k * b[2] * .8, b[2] * m], t = Math.atan2(Y - y, X - x), c = Math.cos(t), s = Math.sin(t), q = (u, v) => u.toFixed(1) + ',' + v.toFixed(1);
+  return `M${q(x - s * r, y + c * r)}A${q(r, r)} 0 0 1 ${q(x + s * r, y - c * r)}L${q(X + s * R, Y - c * R)}A${q(R, R)} 0 0 1 ${q(X - s * R, Y + c * R)}Z`; };
+const pairs = (a, f) => a.slice(1).map((b, i) => f(a[i], b)).join('');
+const limb = (a, c) => pairs(a, (u, v) => `<path d="${bone(u, v)}" fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="miter"/>`) + n(pairs(a, (u, v) => bone(u, v)), c) + n(pairs(a, (u, v) => bone(u, v)), INK, .24) + n(pairs(a, (u, v) => bone(u, v, .76, .24)), c);
+/* A band round a limb: rolled sleeve, trouser hem */
+const band = (q, a, w, c) => at(q[0], q[1], -a, p(`M${-w},-2.500H${w}V2.500H${-w}Z`, c, 2));
 function figure(ch) {
   const c = {...O, ...ch}, [ln, aF, eF, aB, eB, lF, kF, lB, kB] = c.pose, W = c.tw, aw = (c.aw || 1), lw = c.big ? 1.2 : 1;
   const dep = (a, b) => Math.cos(a * rad) * 23 + Math.cos(b * rad) * 24, hy = -Math.max(dep(lF, kF), dep(lB, kB)) - 6 - (c.lift || 0);
-  const nk = go(0, hy, 180 - ln, 36), hand = c.hand || c.skin;
+  const nk = go(0, hy, 180 - ln, 36), hand = c.hand || c.skin, bare = c.shoe == c.skin;
   const leg = (a, b, x) => {
-    const k = go(x, hy, a, 23), f = go(k[0], k[1], b, 24), bare = c.leg == c.skin;
-    return limb([[x, hy], k, f], 13 * lw, c.leg) + (c.calf ? limb([k, f], 10 * lw, c.calf) : '') + (c.knee ? p(ci(k[0] + 2, k[1], 7.5), c.knee, 2.2) : '') + (c.big && !bare ? limb([go(k[0], k[1], b, 13), f], 13 * lw, c.shoe) : '') + (c.foot ? at(f[0], f[1], 0, c.foot) : limb([f, [f[0] + 9, f[1] + 1]], c.big ? 12 : 10, c.shoe)); };
-  const sh = [nk[0] - 1, nk[1] + 7], sx = 6 * (W - 1);
+    const k = go(x, hy, a, 23), f = go(k[0], k[1], b, 24), H = [x, hy, 7.3 * lw], K = [...k, 6.3 * lw], A = [...f, 5 * lw];
+    return (c.calf ? limb([K, A], c.calf) + limb([H, K], c.leg) : limb([H, K, A], c.leg)) + (c.knee ? p(ci(k[0] + 2, k[1], 7.5), c.knee, 2.2) : '') + (c.big && !bare ? at(f[0], f[1], -b, shaft(c.shoe)) : '') + at(f[0], f[1], c.foot ? 0 : -b * .4, c.foot || (bare ? sole : boot)(c.shoe), c.foot ? 1 : c.big ? 1.14 : 1); };
+  const sh = [nk[0] - 1, nk[1] + 7], sx = 6 * (W - 1), up = c.sleeve == 'none' ? c.skin : c.top, roll = c.roll || c.sleeve == 'none';
   const arm = (a, e, d) => {
-    const s = [sh[0] + d * sx, sh[1]], el2 = go(s[0], s[1], a, 18), h = go(el2[0], el2[1], e, 18), up = c.sleeve == 'none' ? c.skin : c.top;
-    return {h, s: c.wing ? limb([s, el2], 12 * aw, up) + at(el2[0], el2[1], -e, c.wing) : limb([s, el2], 12 * aw, up) + limb([el2, h], 9 * aw, c.roll || c.sleeve == 'none' ? c.skin : c.top) + (c.cuff ? limb([go(el2[0], el2[1], e, 12), go(el2[0], el2[1], e, 13)], 9 * aw, c.cuff) : '') + p(ci(h[0], h[1], 7.6 * Math.sqrt(aw)), hand)}; };
+    const s = [sh[0] + d * sx, sh[1]], el2 = go(s[0], s[1], a, 18), h = go(el2[0], el2[1], e, 18), S = [...s, 6.6 * aw], E = [...el2, 5.6 * aw], N = [...h, 4.3 * aw];
+    const fst = at(h[0], h[1], -e, fist(hand), Math.sqrt(aw));
+    return {h, s: c.wing ? limb([S, E], up) + at(el2[0], el2[1], -e, c.wing) : roll && up != c.skin ? limb([[...el2, 4.900 * aw], N], c.skin) + fst + limb([S, E], up) + band(go(el2[0], el2[1], a, 2), a, 6.8 * aw, up)
+      : limb([S, E, N], up) + (c.cuff ? band(go(el2[0], el2[1], e, 12), e, 6 * aw, c.cuff) : up != c.skin ? band(go(el2[0], el2[1], e, 12), e, 5.4 * aw, up) : '') + fst}; };
   const F = arm(aF, eF, 1), B = arm(aB, eB, -1), hipAt = s => s ? at(0, hy, 0, W != 1 ? `<g transform="scale(${W} 1)">${s}</g>` : s) : '';
-  const torso = at(0, hy, ln, `<g transform="scale(${W} 1)">${p('M-13,-30Q-9,-39 0,-39Q9,-39 13,-30L13,2Q0,7 -13,2Z', c.top)}${c.chest || ''}${n('M-13,-30L-13,2Q-9,4 -5,4L-8,-36Q-11,-34 -13,-30Z', INK, .13)}</g>`);
+  const torso = at(0, hy, ln, `<g transform="scale(${W} 1)">${p('M-13,-30Q-9,-39 0,-39Q9,-39 13,-30L13,2Q0,7 -13,2Z', c.top)}${c.chest || ''}</g>`);
   const hd = at(nk[0] + 3, nk[1] - 13, ln * .3, c.head), hb = c.hb ? at(nk[0] + 3, nk[1] - 13, ln * .3, c.hb) : '';
   const held = (h, s) => s ? at(h[0], h[1], 0, s) : '';
-  return `<g transform="translate(${c.dx || 0} 0)">` + `<g transform="scale(${c.S})"${c.ghost ? ' opacity=".94"' : ''}>` + (c.back || '') + (c.long ? '' : B.s) + held(B.h, c.hbk) + leg(lB, kB, -4 * W) + leg(lF, kF, 4 * W) + (c.cover || torso + hipAt(c.hip)) + hb + hd + held(F.h, c.hf) + F.s + '</g>' + (c.front || '') + '</g>'; }
+  return light(`<g transform="translate(${c.dx || 0} 0)">` + `<g transform="scale(${c.S})"${c.ghost ? ' opacity=".94"' : ''}>` + (c.back || '') + (c.long ? '' : B.s) + held(B.h, c.hbk) + leg(lB, kB, -4 * W) + leg(lF, kF, 4 * W) + (c.cover || torso + hipAt(c.hip)) + hb + hd + held(F.h, c.hf) + F.s + '</g>' + (c.front || '') + '</g>'); }
 
-module.exports = {C, O, MOOD, figure, at, INK, SETS: ['From here', 'Who arrived', 'Who left', 'Legends']};
+module.exports = {C, O, MOOD, figure, at, fist, boot, shaft, sole, INK, SETS: ['From here', 'Who arrived', 'Who left', 'Legends']};

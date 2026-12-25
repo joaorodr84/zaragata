@@ -7,6 +7,14 @@ now, not how it was built.
 
 Open work is listed in [TODO.md](TODO.md).
 
+## 2026-12-25
+
+### Changed
+
+- **The fighters are better drawn**, with the same looks and sizes: light and shadow on every
+  piece, real hands, shoes with soles, bare feet with toes, limbs that narrow, rolled sleeves,
+  livelier eyes, teeth, ears and noses. What they throw has light and shadow too.
+
 ## 2026-12-24
 
 ### Added

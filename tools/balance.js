@@ -20,7 +20,7 @@ function load(seed) {
   const any = new Proxy(function () {}, {get: (t, k) => k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? function* () {} : any, set: () => true, apply: () => any, construct: () => any});
   let s = seed >>> 0; /* mulberry32, so that the same seed gives the same fights */
   const M = Object.create(Math, Object.getOwnPropertyDescriptors(Math)); M.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const g = {Math: M, document: any, localStorage: {getItem: () => null, setItem() {}}, matchMedia: () => ({matches: false}), addEventListener() {}, requestAnimationFrame() {}, ResizeObserver: function () { return any; }, Path2D: function () {}, AudioContext: function () {}, innerWidth: 1200, devicePixelRatio: 1, console};
+  const g = {Math: M, document: any, localStorage: {getItem: () => null, setItem() {}}, matchMedia: () => ({matches: false}), addEventListener() {}, requestAnimationFrame() {}, ResizeObserver: function () { return any; }, Path2D: class { addPath() {} }, AudioContext: function () {}, innerWidth: 1200, devicePixelRatio: 1, console};
   g.self = g; vm.createContext(g); vm.runInContext(src, g); return g.zaragata; }
 
 function duel(z, a, b, rounds, level, out) {
