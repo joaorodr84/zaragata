@@ -4,6 +4,23 @@ The active backlog. Every item carries a `ZAR-<n>` ID registered in
 [TASKS.md](TASKS.md), and leaves this file in the commit that closes it.
 Priorities run from `[P1]` (do next) to `[P4]` (parked).
 
+## [P1] ZAR-25: The final cast
+
+The owner is choosing. Out so far: Tino, Zeca, Gaspar, Luz, Eddie, Paco, Fonso, Bastian, Inez,
+Maria Fontes, Ze Povo. Keep their designs and moves somewhere, in case they come back. Women
+offered for the legends: Lou (first woman pilot), Rosa Barro (potter), Bianca (chemist), Carola
+(surgeon). Then balance everybody once and take ZAR-23 to `develop` with it.
+
+## [P1] ZAR-23: Camila and the legends
+
+Done and playable. **Left:** the full balance, together with ZAR-25. On her own she wins 46% on
+Normal and Hard.
+
+## [P2] ZAR-24: Legends without stone or bronze
+
+The owner does not like the statue idea. Camos (and Fonso, Bastian and Inez, if they come back)
+need normal skin and clothes.
+
 ## [P1] ZAR-15: Put the game online
 
 At https://jogar.deficientezinho.pt/zaragata/. The server is ready in the repository.

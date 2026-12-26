@@ -20,7 +20,7 @@ All thirty-one are in the game (ZAR-8, ZAR-12, ZAR-18). Some specials became sim
   changes with the language; the job and the translation do.
 - **Tone:** warm and funny. We laugh with the tradition, not at it.
 
-## The thirteen from here
+## The first thirteen
 
 | Name | Say it | Job | From | Weapon | Fights like |
 | --- | --- | --- | --- | --- | --- |
@@ -219,19 +219,18 @@ else, wherever he lives.
 - Earthquakes hit Venezuela in 2026, with Portuguese people among the victims. No
   falling buildings or shaking ground anywhere near Paco.
 
-## The eight legends
+## The legends
 
 Inspired by people from Portuguese history and culture, under similar names. They
 are parodies, not portraits: a new name, a new face and one famous thing about them
 turned into a move.
 
-**Why they are here:** in August, the statues get tired of tourists taking photos
-and climb down from their pedestals to join in. That also gives them a look of their
-own, with a touch of bronze or stone, and a role: they are the bosses, unlocked by
-beating them.
+They are normal people, not statues: no stone or bronze skin (the owner turned that idea
+down). Camos, Fonso, Bastian and Inez were drawn with it and still have to be redrawn (ZAR-24).
 
 | Name | Say it | Inspired by | Weapon | Fights like |
 | --- | --- | --- | --- | --- |
+| **Camila** (f) | ka-MEE-la | Domitila de Carvalho, first woman student at Coimbra, in 1891 | Books tied with a strap | Clever from afar, hides, weak up close |
 | **Virato** (m) | vee-RAH-too | Viriato, Lusitanian leader against Rome | Spear and small round shield | Ambushes, strongest when losing |
 | **Nando Pessoas** (m) | NAN-doo peh-SOH-ash | Fernando Pessoa, poet of many names | Umbrella and briefcase | You never know which one is real |
 | **Camos** (m) | KAH-moosh | Luís de Camões, epic poet | Sword and a very thick book | Elegant, blind on one side |
@@ -242,6 +241,19 @@ beating them.
 | **Ze Povo** (m) | zeh POH-voo | Zé Povinho, the cartoon common man | Nothing, just his hands | Looks lazy, counters everything |
 
 ### Outfits, specials and jokes
+
+**Camila, the student.** Dark 1890s dress to the ankles with full sleeves, white collar and
+cuffs, small plain hat, hair up, three books in a strap. The real Domitila was let in on
+condition that she wore black and a discreet hat, so as not to be noticed: that is her power.
+Only her student years are used, not her later time in parliament. Polite, and always right.
+1. *Discreta* (Discreet): almost disappears, and her next hit is much stronger. The computer
+   goes to where it last saw her.
+2. *Tangente* (Tangent): a book along a chalk line, which bounces off the edge of the screen
+   and comes back at you.
+
+**Dora, Alma and Galo** are legends too since ZAR-23, although they are described with the
+ones from here: the baker of Aljubarrota, the great fado singers (the owner sees Amália
+Rodrigues in Alma) and the Barcelos rooster.
 
 **Virato, the warrior.** Wool cloak, leather, bronze armbands, long hair. Was a
 shepherd first, and still counts his sheep before a fight. Trusts nobody who offers

@@ -5,7 +5,7 @@
   <img src="brand/combined/zaragata-combined-dark-transparent.svg" alt="Zaragata" width="480">
 </picture>
 
-Thirty-one fighters and plenty of crates. A Portuguese fighting game: a browser brawler in
+Thirty-two fighters and plenty of crates. A Portuguese fighting game: a browser brawler in
 the style of Little Fighter, for one player against the computer or two on one keyboard.
 
 **Play:** open `index.html` in a browser. No install, no build step.
@@ -76,6 +76,7 @@ Choose both on the first screen. Each has two specials; stronger ones cost more 
 | **Xavier** | Pedreiro (Bricklayer, Luxembourg) | *Agosto*: three suitcases fall off his car | *Casa de Sonho*: a wall rises: it hits you and then stops shots |
 | **Eddie** | Pescador (Fisherman, New Bedford) | *Âncora*: thrown on its chain, drags you to him | *Bacalhau*: one enormous slap with a dried cod |
 | **Paco** | Padeiro (Baker, Madeira and Caracas) | *Arepa*: a hot disc that bounces along the floor | *Regresso*: goes back three seconds and recovers some life |
+| **Camila** | Estudante (Student) | *Discreta*: almost disappears; her next hit is much stronger | *Tangente*: a book that bounces off the edge of the screen and comes back at you |
 | **Virato** | Guerreiro (Warrior) | *Emboscada*: drops out of sight and strikes from behind | *Lusitânia*: a war cry: the less life he has, the harder he hits |
 | **Nando Pessoas** | Poeta (Poet) | *Outros Eus*: copies of him take the next two hits | *Desassossego*: loose pages that swap your left and right |
 | **Camos** | Poeta épico (Epic poet) | *A Nado*: dives forward, keeping the book dry | *Tormenta*: a giant of cloud slams the floor in front |

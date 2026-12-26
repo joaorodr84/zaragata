@@ -61,11 +61,12 @@ const O = {skin: '#f0c19b', leg: '#4b3a45', shoe: '#5a3a2a', pose: GUARD, tw: 1,
    dx: shift so that figure and props sit in the middle
    back: behind the body · hipB / hip: from the hip, behind and in front of the legs
    wing: in place of forearm and hand, pointing down from the elbow · foot: in place of the shoe
+   puff: a full sleeve, over the shoulder
    mood: faces of their own when attacking and hurt, for who has no human mouth
    chest: on the torso · tilt: how far hf leans, so that the game can hold it upright · head · hb: behind the head · hf / hbk: held in front / back hand */
 const C = [
 /* From here */
-{id: 'dora', tilt: 8, set: 0, name: 'Dora', pt: 'Padeira', en: 'Baker', moves: ['Pão Quente', 'Fornada'], bg: '#f2a65a', tw: 1.22, pose: HIP, skin: '#f2bd94', top: '#fff6e4', roll: 1, shoe: '#3a2a2a', leg: '#e9d8bb',
+{id: 'dora', tilt: 8, set: 3, name: 'Dora', pt: 'Padeira', en: 'Baker', moves: ['Pão Quente', 'Fornada'], bg: '#f2a65a', tw: 1.22, pose: HIP, skin: '#f2bd94', top: '#fff6e4', roll: 1, shoe: '#3a2a2a', leg: '#e9d8bb',
  hip: skirt('#a83f2c', 36, 16, 30) + folds(36, 30) + apron('#fffaf0', 30, 16) + n(ci(3, 14, 5) + ci(12, 21, 3), '#ead9bb'),
  head: skull('#f2bd94') + blush + face('open', 'cross', 'smirk') + kerch('#d93a26') + dots([[-2, -16], [8, -13], [-13, -12], [-17, 0]], 2, '#ffe9c0'),
  hf: at(0, 0, 8, pole(66, 40, 5, '#c98b4a') + p('M-15,-68Q-20,-104 0,-108Q20,-104 15,-68Q0,-60 -15,-68Z', '#dba463') + p('M-13,-84Q-13,-97 0,-97Q13,-97 13,-84Q0,-78 -13,-84Z', '#c9762e') + l('M-6,-92L-3,-85M1,-93L4,-86', '#ffe0a0', 2.4))},
@@ -112,13 +113,13 @@ const C = [
  cover: p('M-16,-76Q-34,-40 -36,-2Q0,6 32,-2Q30,-40 15,-76Z', '#24468f') + lines(['M-14,-60Q-22,-30 -22,-2M0,-66Q-2,-30 0,1M12,-56Q18,-28 18,-2'], '#17306b', 2.6) + n('M12,-74Q28,-40 30,-3L20,-1Q22,-40 6,-74Z', '#5f8ae0', .4),
  head: p('M-30,22Q-46,-30 -8,-42Q34,-46 42,-6Q42,10 32,22Q20,10 4,14Q-14,16 -30,22Z', '#24468f') + p('M-2,14Q-14,-20 14,-26Q36,-24 35,-2Q34,10 28,14Q14,8 -2,14Z', '#141a30') + at(14, -2, 0, `<g opacity=".95">${n(el(3, 1, 3.2, 4.4) + el(13, 1, 2.8, 4.4), '#ffe08a')}</g>`) + l('M-30,-4Q-26,-32 0,-38', '#5f8ae0', 3),
  hf: at(4, 2, 0, l('M0,-6Q0,-16 0,-4', INK, 3) + n(ci(0, 14, 30), '#ffe08a', .25) + p('M-8,2H8L10,26H-10Z', '#ffe08a') + p('M-9,2L0,-7L9,2ZM-11,26H11V31H-11Z', '#5b4a34', 2.2) + n('M-3,22Q-6,14 0,7Q6,14 3,22Z', '#ff8a1f'))},
-{id: 'alma', set: 0, name: 'Alma', pt: 'Fadista', en: 'Fado singer', moves: ['Saudade', 'Silêncio'], bg: '#8f2f4a', pose: [-7, 70, 92, -40, 20, 8, 0, -8, -4], skin: '#e3a981', top: '#1f1a26', leg: '#1f1a26', shoe: '#1f1a26',
+{id: 'alma', set: 3, name: 'Alma', pt: 'Fadista', en: 'Fado singer', moves: ['Saudade', 'Silêncio'], bg: '#8f2f4a', pose: [-7, 70, 92, -40, 20, 8, 0, -8, -4], skin: '#e3a981', top: '#1f1a26', leg: '#1f1a26', shoe: '#1f1a26',
  hip: skirt('#1f1a26', 45, 12, 27) + folds(45, 27, '#8f7aa8', .5),
  chest: p('M-19,-29Q0,-41 17,-32Q24,-14 20,2L13,-10L8,4L2,-9L-5,5L-10,-8L-19,5Q-24,-12 -19,-29Z', '#d9262e') + lines(['M-17,5L-19,13M-11,-4L-12,7M-4,5L-5,14M3,-5L3,6M9,4L10,13M16,-3L18,8M20,3L23,11'], '#ffc93c', 1.8) + dots([[-10, -22], [0, -27], [10, -22], [-3, -16], [13, -13]], 2.2, '#ffc93c'),
  head: skull('#e3a981') + face('shut', 'sad', 'open', lash) + hair.bun('#1f1a26') + p(ci(-13, -15, 5), '#fff', 1.8) + l(ci(-9, 12, 3), '#ffc93c', 2.4),
  front: lines(['M48,-104Q56,-112 64,-104T80,-104M52,-90Q59,-97 66,-90T80,-90'], '#ffd9b8', 3)},
 
-{id: 'galo', set: 0, name: 'Galo', pt: 'Galo de Barcelos', en: 'Barcelos rooster', moves: ['Cocorocó', 'Milagre'], bg: '#e9c46a', skin: '#37303f', top: '#37303f', leg: '#37303f', calf: '#f0b429', shoe: '#f0b429', tw: 1.2, pose: [2, 50, 78, -36, -10, 20, 0, -18, -24],
+{id: 'galo', set: 3, name: 'Galo', pt: 'Galo de Barcelos', en: 'Barcelos rooster', moves: ['Cocorocó', 'Milagre'], bg: '#e9c46a', skin: '#37303f', top: '#37303f', leg: '#37303f', calf: '#f0b429', shoe: '#f0b429', tw: 1.2, pose: [2, 50, 78, -36, -10, 20, 0, -18, -24],
  back: p('M-6,-50Q-34,-62 -40,-92Q-30,-84 -22,-84Q-14,-70 0,-66Z', '#d9262e') + p('M-4,-54Q-54,-60 -62,-100Q-58,-122 -40,-124Q-50,-106 -36,-92Q-24,-80 0,-74Z', '#37303f') + p('M-2,-60Q-40,-78 -40,-112Q-34,-134 -14,-130Q-28,-116 -20,-100Q-14,-86 2,-80Z', '#2f6fb5') + p('M-6,-46Q-46,-40 -64,-64Q-64,-80 -52,-86Q-52,-70 -36,-64Q-20,-58 0,-62Z', '#ffc93c') + dots([[-52, -98], [-48, -84], [-38, -74], [-26, -67]], 2.4, '#fff') + dots([[-31, -112], [-28, -98], [-20, -86]], 2.2, '#ffc93c') + dots([[-54, -66], [-42, -56], [-28, -53]], 2.2, '#d9262e'),
  hip: p('M-15,-8H15Q21,4 17,13L10,8L5,16L-1,9L-7,16L-11,8L-18,12Q-20,2 -15,-8Z', '#37303f') + dots([[-9, 2], [0, 3], [9, 2]], 1.8, '#fff'),
  chest: p('M-13,-33Q0,-42 14,-33L16,-26L10,-29L6,-25L1,-29L-4,-25L-8,-29L-15,-26Z', '#ffc93c', 2.2) + n('M3,-6Q-10,-13 -7,-21Q-3,-26 3,-20Q9,-26 12,-21Q14,-13 3,-6Z', '#d9262e') + dots([[3, -14], [-3, -19], [8, -19]], 1.5, '#fff'),
@@ -212,7 +213,15 @@ const C = [
 {id: 'zepovo', set: 3, name: 'Ze Povo', pt: 'Homem do povo', en: 'Common man', moves: ['Manguito', 'Paciência'], bg: '#c9d66a', pose: [-10, 72, 150, 62, 84, 14, 4, -14, -12], skin: '#d0996a', top: '#fffaf0', roll: 1, leg: '#6b5a48', shoe: '#4a3a30', tw: 1.4, aw: 1.1,
  hip: p('M-17,-8H17V0H-17Z', '#b8262e', 2) + p('M4,14L14,12L15,22L6,24Z', '#a88a5a', 1.8) + l('M6,12V15M10,11V14M8,23V26', INK, 1.6), chest: vest('#3f4a5a') + l('M-2,-14Q4,-9 9,-14', INK, 1.8),
  head: skull('#d0996a') + n('M-13,3Q-10,17 4,17.500Q17,15 17.500,4Q12,8 9,6Q0,7 -13,3Z', '#6b4a3a', .55) + face('happy', 'up', 'grin', blush) + hair.short('#4a2f22') + p('M-16,-12Q-15,-29 1,-29Q17,-28 17,-13Z', '#4a4038') + p('M-27,-13Q-25,-5 0,-11Q24,-14 28,-8Q29,-17 18,-16Q0,-18 -18,-15Q-26,-17 -27,-13Z', '#4a4038') + l('M-15,-16Q0,-20 17,-17', '#8a7a62', 3.400)},
+{id: 'camila', tilt: 22, set: 3, name: 'Camila', pt: 'Estudante', en: 'Student', moves: ['Discreta', 'Tangente'], bg: '#c9b8d8', pose: [2, 56, 96, -40, 40, 12, 2, -12, -12], skin: '#f0c4a0', top: '#51486a', leg: '#2b2636', shoe: '#2b2636', cuff: '#fffaf0',
+ puff: p('M-9,-7Q0,-13 9,-7Q12,1 6,8Q0,11 -6,8Q-12,1 -9,-7Z', '#51486a'),
+ hip: skirt('#51486a', 45, 13, 25) + folds(45, 25, '#8d84a8', .55) + p('M-13.500,-11Q0,-7 13.500,-12V-6Q0,-1 -13.500,-5Z', '#6b5f86', 2), chest: l('M3,-29V-10', '#8d84a8', 1.6) + dots([[3, -27], [3, -20], [3, -13]], 1.7, '#fffaf0') + p('M-7,-40H11L15,-31L7,-29L3,-33L-3,-29L-9,-32Z', '#fffaf0', 2),
+ head: skull('#f0c4a0') + face('open', 'up', 'smile', lash + blush) + hair.bun('#5a3626') + p('M-13,-17Q-13,-30 0,-31Q12,-31 13,-20Q0,-15 -13,-17Z', '#51486a') + p('M-23,-15Q-2,-23 23,-20Q25,-16 20,-14.500Q0,-17 -20,-10Q-25,-11 -23,-15Z', '#51486a', 2.4) + l('M-13,-20Q0,-24 13,-22', '#8d84a8', 3),
+ hf: at(0, 0, 22, l('M-5,-4Q0,-14 5,-4', INK, 5) + l('M-5,-4Q0,-14 5,-4', '#c98b4a', 2.4) + p('M-13,-19H13V-10H-13Z', '#a8323a', 2.2) + n('M9,-17.500H12V-11.500H9Z', '#fff6e4') + p('M-11,-28H14V-19H-11Z', '#2f7a6a', 2.2) + n('M10,-26.500H13V-20.500H10Z', '#fff6e4') + p('M-13,-36H11V-28H-13Z', '#d9a03c', 2.2) + n('M7,-34.500H10V-29.500H7Z', '#fff6e4') + l('M-4,-36V-10M3,-36V-10', '#5a3626', 2.4))},
 ];
+
+/* The selection screen follows this order: by category */
+C.sort((a, b) => a.set - b.set);
 
 /* Faces the game changes to, in place of the marked one */
 const MOOD = {atk: face('open', 'cross', 'open'), hurt: l('M0,-2L6,4M6,-2L0,4M10,-2L16,4M16,-2L10,4', INK, 2.6) + MOUTH.open};
@@ -268,8 +277,9 @@ function figure(ch) {
   const arm = (a, e, d) => {
     const s = [sh[0] + d * sx, sh[1]], el2 = go(s[0], s[1], a, 18), h = go(el2[0], el2[1], e, 18), S = [...s, 6.6 * aw], E = [...el2, 5.6 * aw], N = [...h, 4.3 * aw];
     const fst = at(h[0], h[1], -e, fist(hand), Math.sqrt(aw));
-    return {h, s: c.wing ? limb([S, E], up) + at(el2[0], el2[1], -e, c.wing) : roll && up != c.skin ? limb([[...el2, 4.900 * aw], N], c.skin) + fst + limb([S, E], up) + band(go(el2[0], el2[1], a, 2), a, 6.8 * aw, up)
-      : limb([S, E, N], up) + (c.cuff ? band(go(el2[0], el2[1], e, 12), e, 6 * aw, c.cuff) : up != c.skin ? band(go(el2[0], el2[1], e, 12), e, 5.4 * aw, up) : '') + fst}; };
+    const puff = c.puff ? at(...go(s[0], s[1], a, 5), -a, c.puff, Math.sqrt(aw)) : '';
+    return {h, s: (c.wing ? limb([S, E], up) + at(el2[0], el2[1], -e, c.wing) : roll && up != c.skin ? limb([[...el2, 4.900 * aw], N], c.skin) + fst + limb([S, E], up) + band(go(el2[0], el2[1], a, 2), a, 6.8 * aw, up)
+      : limb([S, E, N], up) + (c.cuff ? band(go(el2[0], el2[1], e, 9), e, 6.4 * aw, c.cuff) : up != c.skin ? band(go(el2[0], el2[1], e, 12), e, 5.4 * aw, up) : '') + fst) + puff}; };
   const F = arm(aF, eF, 1), B = arm(aB, eB, -1), hipAt = s => s ? at(0, hy, 0, W != 1 ? `<g transform="scale(${W} 1)">${s}</g>` : s) : '';
   const torso = at(0, hy, ln, `<g transform="scale(${W} 1)">${p('M-13,-30Q-9,-39 0,-39Q9,-39 13,-30L13,2Q0,7 -13,2Z', c.top)}${c.chest || ''}</g>`);
   const hd = at(nk[0] + 3, nk[1] - 13, ln * .3, c.head), hb = c.hb ? at(nk[0] + 3, nk[1] - 13, ln * .3, c.hb) : '';
